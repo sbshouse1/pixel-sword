@@ -403,6 +403,29 @@ canvas#forgeCanvas {
 }
 .ad-btn { width: 100%; margin-top: 8px; }
 
+/* Coupon & developer support (v3.1) */
+.coupon-row { display: flex; gap: 8px; align-items: stretch; }
+.coupon-input {
+  flex: 1; min-width: 0; min-height: 48px; padding: 0 12px;
+  background: #0a0f1a; border: 2px solid var(--border-hi); color: var(--text);
+  font-family: inherit; font-size: 15px; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; outline: none;
+  -webkit-user-select: text; user-select: text;
+}
+.coupon-input::placeholder { color: #7d8aa0; letter-spacing: 0; font-weight: 400; }
+.coupon-input:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(255, 201, 74, 0.25); }
+.coupon-btn { min-width: 84px; min-height: 48px; font-size: 14px; }
+.coupon-result { min-height: 18px; margin-top: 8px; font-size: 13px; font-weight: 700; line-height: 1.4; word-break: keep-all; }
+.coupon-result.ok { color: var(--ok); }
+.coupon-result.warn { color: var(--warn); }
+.coupon-result.bad { color: var(--bad); }
+.coupon-note { margin-top: 8px; font-size: 12px; color: var(--muted); line-height: 1.4; }
+.coupon-note b { color: var(--gold); letter-spacing: 0.04em; }
+.support-card { border-color: #2c6f7a; }
+.support-desc { margin: 0 0 10px; font-size: 12px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+.support-btn { width: 100%; min-height: 52px; font-size: 15px; text-decoration: none; }
+.support-btn[hidden] { display: none; }
+
 /* Codex */
 .codex-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .codex-slot {
@@ -738,6 +761,23 @@ canvas#forgeCanvas {
         <div id="gemShopList"></div>
       </div>
 
+      <div class="card coupon-card">
+        <h2 class="card-title"><span>🎟️ 쿠폰 코드</span><span class="card-sub">1회 한정 · 대소문자 무관</span></h2>
+        <div class="coupon-row">
+          <input class="coupon-input" id="couponInput" type="text" placeholder="쿠폰 코드 입력" maxlength="24" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="쿠폰 코드">
+          <button class="px-btn gold coupon-btn" id="btnCoupon" type="button">사용</button>
+        </div>
+        <div class="coupon-result" id="couponResult" role="status" aria-live="polite"></div>
+        <div class="coupon-note">예시 오픈 쿠폰: <b>WELCOME2027</b></div>
+      </div>
+
+      <div class="card support-card">
+        <h2 class="card-title"><span>☕ 개발자 후원</span><span class="card-sub">커피 한 잔 응원</span></h2>
+        <p class="support-desc">픽셀 검 키우기가 재밌었다면 커피 한 잔으로 응원해 주세요. 후원 링크(Ko-fi·크몽 등)가 등록되면 이 버튼으로 바로 이동해요.</p>
+        <button class="px-btn ok support-btn" id="btnSupport" type="button">☕ 개발자 후원 / 쿠폰 받기</button>
+        <a class="px-btn ok support-btn" id="btnSupportLink" target="_blank" rel="noopener noreferrer" hidden>☕ 개발자 후원 / 쿠폰 받기</a>
+      </div>
+
       <div class="card">
         <h2 class="card-title"><span>✨ 검 오라 컬렉션</span><span class="card-sub" id="auraCount">0 / 4 보유</span></h2>
         <div id="auraGrid"></div>
@@ -849,6 +889,18 @@ canvas#forgeCanvas {
 <script>
 (() => {
   'use strict';
+
+  /* ---------- v3.1 Coupon & Developer Support Config ----------
+     SUPPORT_URL: Ko-fi / Buy Me a Coffee / 크몽 링크를 그대로 넣으면 후원 버튼이 실제 <a href> 링크가 되어 바로 열립니다.
+                  (링크가 비어 있으면 '후원 링크 연결 준비 중' 안내 모달만 뜹니다. 결제·계좌번호 없음)
+     NOTE: 새 쿠폰 추가 방법 — 아래 COUPONS에 '코드': { gem, stone, scroll } 형태로 한 줄만 추가하면 끝!
+           (코드는 대소문자·공백 무관, 1회 한정. 사용 기록은 ps_coupons_used 키에 저장)
+     NOTE: 이 페이지는 정적 JS라 소스에서 쿠폰 코드를 누구나 볼 수 있습니다. 유료 판매 등 보안이 필요한 쿠폰은 추후 서버 검증(백엔드)으로 옮겨야 합니다. */
+  const SUPPORT_URL = '';
+  const COUPONS = {
+    WELCOME2027: { gem: 100, scroll: 2 },   // 보석 100💎 + 방지 주문서 2장
+    KIWISWORD:   { gem: 50,  stone: 80 }    // 보석 50💎 + 강화석 80개
+  };
 
   /* ---------- Sword Definitions (+0 .. +15) ----------
      v2 balance: easier early game — higher success (+0→+7), lower drop, cheaper gold/stone costs.
@@ -988,7 +1040,9 @@ canvas#forgeCanvas {
     // ---- v3 skill gacha keys (all default safely when missing) ----
     skOwned: 'ps_skill_owned', skSlots: 'ps_skill_slots', skAuto: 'ps_skill_auto',
     skPityL: 'ps_skill_pity_legend', skPityM: 'ps_skill_pity_mythic',
-    skFreeDate: 'ps_skill_free_date', skPulls: 'ps_skill_pulls'
+    skFreeDate: 'ps_skill_free_date', skPulls: 'ps_skill_pulls',
+    // ---- v3.1 coupon key ----
+    couponsUsed: 'ps_coupons_used'
   };
   function skLvKey(id) { return 'ps_skill_lv_' + id; }
   function readNum(key, def) {
@@ -1044,7 +1098,9 @@ canvas#forgeCanvas {
     skPityL: Math.max(0, Math.floor(readNum(K.skPityL, 0))),
     skPityM: Math.max(0, Math.floor(readNum(K.skPityM, 0))),
     skFreeDate: readStr(K.skFreeDate, ''),
-    skPulls: Math.max(0, Math.floor(readNum(K.skPulls, 0)))
+    skPulls: Math.max(0, Math.floor(readNum(K.skPulls, 0))),
+    // ---- v3.1 coupon state (comma-joined uppercase codes) ----
+    couponsUsed: readStr(K.couponsUsed, '').split(',').map((s) => s.trim().toUpperCase()).filter(Boolean)
   };
   if (state.maxSword < state.sword) state.maxSword = state.sword;
   if (!AURAS[state.aura] || state.aura === 'none') state.aura = 'none';
@@ -2604,6 +2660,8 @@ canvas#forgeCanvas {
     save(K.skFreeDate, state.skFreeDate);
     save(K.skPulls, state.skPulls);
     for (const sid of state.skOwned) save(skLvKey(sid), state.skLv[sid] || 1);
+    // v3.1 coupon usage
+    save(K.couponsUsed, state.couponsUsed.join(','));
     dirtySave = false;
     saveAcc = 0;
   }
@@ -3334,6 +3392,68 @@ canvas#forgeCanvas {
     showToast('일일 미션 완료! 보석 +70개 💎');
   });
 
+  // Coupons (ps_coupons_used — one-time codes, case-insensitive, spaces ignored)
+  function normalizeCoupon(raw) {
+    return String(raw || '').replace(/\s+/g, '').toUpperCase();
+  }
+  function couponRewardText(c) {
+    const parts = [];
+    if (c.gem) parts.push(`보석 ${c.gem}개`);
+    if (c.stone) parts.push(`강화석 ${c.stone}개`);
+    if (c.scroll) parts.push(`방지 주문서 ${c.scroll}장`);
+    if (c.gold) parts.push(`골드 ${c.gold}`);
+    return parts.length ? parts.join(' + ') : '보상';
+  }
+  function setCouponResult(msg, cls) {
+    const el = document.getElementById('couponResult');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'coupon-result' + (cls ? ' ' + cls : '');
+  }
+  function redeemCoupon() {
+    const input = document.getElementById('couponInput');
+    if (!input) return;
+    const code = normalizeCoupon(input.value);
+    if (!code) { setCouponResult('쿠폰 코드를 입력해 주세요.', 'warn'); input.focus(); return; }
+    const c = Object.prototype.hasOwnProperty.call(COUPONS, code) ? COUPONS[code] : null;
+    if (!c) { setCouponResult(`없는 쿠폰 코드예요: ${code}`, 'bad'); return; }
+    if (state.couponsUsed.includes(code)) { setCouponResult(`이미 사용한 쿠폰이에요 (1회 한정): ${code}`, 'warn'); return; }
+    if (c.gem) state.gem += c.gem;
+    if (c.stone) state.stone += c.stone;
+    if (c.scroll) state.scroll += c.scroll;
+    if (c.gold) state.gold += c.gold;
+    state.couponsUsed.push(code);
+    flushSaves();
+    renderAllUI();
+    sfx.great();
+    input.value = '';
+    const reward = couponRewardText(c);
+    setCouponResult(`🎉 쿠폰 사용 완료! ${reward} 지급!`, 'ok');
+    showToast(`쿠폰 사용! ${reward}`);
+  }
+  document.getElementById('btnCoupon').addEventListener('click', redeemCoupon);
+  document.getElementById('couponInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); redeemCoupon(); }
+  });
+
+  // Support button: SUPPORT_URL이 채워지면 실제 <a href> 후원 링크로 바뀌고, 비어 있으면 안내 모달을 띄웁니다.
+  // (window.open은 Pickle 앱에서 동작하지 않아 <a href>만 사용합니다.)
+  document.getElementById('btnSupport').addEventListener('click', () => {
+    openModal({
+      badge: '후원 · 준비 중',
+      title: '☕ 개발자 후원 / 쿠폰 받기',
+      bodyHtml: '<p>후원 링크 연결 준비 중 (Ko-fi·크몽 링크 등록 시 바로 이동)</p>'
+        + '<p class="modal-warn">지금은 후원이 진행되지 않아요. 실제 결제나 계좌·개인정보 입력을 요구하지 않습니다.</p>',
+      actions: [{ label: '확인', cls: 'gold', onClick: closeModal }]
+    });
+  });
+  if (String(SUPPORT_URL || '').trim()) {
+    const link = document.getElementById('btnSupportLink');
+    link.setAttribute('href', String(SUPPORT_URL).trim());
+    link.hidden = false;
+    document.getElementById('btnSupport').hidden = true;
+  }
+
   // Nav tabs
   function switchTab(tab) {
     document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
@@ -3351,7 +3471,7 @@ canvas#forgeCanvas {
   document.getElementById('btnReset').addEventListener('click', () => {
     openModal({
       title: '처음부터 다시할까요?',
-      bodyHtml: `<p>골드, 강화석, 보석, 검 단계, 도감, 업그레이드, 오라, 출석 기록과<br>뽑은 스킬·장착 슬롯이 모두 초기화됩니다.</p>`,
+      bodyHtml: `<p>골드, 강화석, 보석, 검 단계, 도감, 업그레이드, 오라, 출석 기록과<br>뽑은 스킬·장착 슬롯, 쿠폰 사용 기록이 모두 초기화됩니다.</p>`,
       actions: [
         { label: '취소', onClick: closeModal },
         { label: '초기화', cls: 'boss', onClick: () => {
@@ -3365,7 +3485,8 @@ canvas#forgeCanvas {
             starterBought: false, adDate: '', adCount: 0,
             skOwned: ['flame_slash', 'flurry'], skLv: { flame_slash: 1, flurry: 1 },
             skSlots: ['flame_slash', 'flurry', '', '', '', ''],
-            skPityL: 0, skPityM: 0, skFreeDate: '', skPulls: 0
+            skPityL: 0, skPityM: 0, skFreeDate: '', skPulls: 0,
+            couponsUsed: []
           });
           combo = 0; comboTimer = 0;
           waveKills = 0;
