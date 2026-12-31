@@ -59,13 +59,23 @@ body {
 /* ---------- Top HUD: 3 slots ---------- */
 .topbar {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 44px;
   gap: 6px;
   padding: 8px 10px;
   background: #111a2c;
   border-bottom: 3px solid var(--border);
   position: sticky; top: 0; z-index: 20;
 }
+.help-btn {
+  width: 44px; min-height: 44px; padding: 0;
+  background: var(--panel-2); color: var(--gold);
+  border: 2px solid #7a6220;
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.35);
+  font-family: inherit; font-size: 19px; font-weight: 700; line-height: 1;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.help-btn:active { transform: translateY(2px); }
 .res-chip {
   display: flex; align-items: center; gap: 6px;
   padding: 5px 7px;
@@ -93,6 +103,19 @@ body {
 .sword-title-bar #uiSwordLv { color: var(--gold); font-weight: 700; font-size: 16px; }
 .sword-title-bar strong { color: var(--text); font-size: 14px; overflow: hidden; text-overflow: ellipsis; }
 .sword-title-bar .atk-mini { color: var(--ok); font-size: 12px; }
+
+/* v4: equipped aura buff summary badge (battle) */
+.aura-badge {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  gap: 4px 6px; margin: 6px 10px 0; padding: 5px 8px;
+  background: #141c30; border: 2px solid var(--border);
+  font-size: 11.5px; font-weight: 700; color: #dbe5f2; line-height: 1.35;
+  text-align: center; word-break: keep-all;
+}
+.aura-badge .ab-dot { width: 10px; height: 10px; flex: none; border: 2px solid rgba(0,0,0,0.6); }
+.aura-badge .ab-name { color: var(--gold); }
+.aura-badge .ab-effect { color: var(--ok); }
+.aura-badge.none { color: var(--muted); font-weight: 400; }
 
 .arena-wrap {
   margin: 0 10px;
@@ -357,7 +380,6 @@ canvas#forgeCanvas {
 .shop-item .s-body { min-width: 0; }
 .up-btn { min-width: 96px; min-height: 48px; font-size: 13px; }
 .gem-btn { min-width: 92px; min-height: 46px; font-size: 14px; }
-.demo-btn { min-width: 104px; min-height: 50px; font-size: 13px; }
 .tag {
   display: inline-block; font-size: 10px; font-weight: 700;
   background: #5a4310; color: var(--gold); padding: 1px 5px; margin-left: 4px;
@@ -377,31 +399,38 @@ canvas#forgeCanvas {
   font-variant-numeric: tabular-nums;
 }
 
-/* Aura list */
+/* Aura list (v4: rarity + equip/owned performance effects) */
+.aura-summary {
+  margin-bottom: 8px; padding: 8px 10px;
+  background: #0f1a2c; border: 2px solid #2c4a6f;
+  font-size: 12px; line-height: 1.55; color: #dbe5f2; word-break: keep-all;
+}
+.aura-summary .as-line { display: block; }
+.aura-summary b { color: var(--gold); }
+.aura-summary .as-bonus { color: var(--ok); font-weight: 700; }
 .aura-item {
-  display: flex; align-items: center; gap: 10px;
-  padding: 8px 10px; margin-bottom: 6px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center; gap: 4px 10px;
+  padding: 9px 10px; margin-bottom: 6px;
   background: var(--panel-2); border: 2px solid var(--border);
 }
 .aura-item:last-child { margin-bottom: 0; }
-.aura-item .aura-dot { width: 14px; height: 14px; flex: none; border: 2px solid rgba(0,0,0,0.6); }
-.aura-item .aura-name { flex: 1; font-size: 14px; font-weight: 700; min-width: 0; }
-.aura-item.equipped { border-color: var(--gold); }
+.aura-item .aura-dot { width: 16px; height: 16px; flex: none; border: 2px solid rgba(0,0,0,0.6); align-self: start; margin-top: 2px; }
+.aura-item .aura-body { min-width: 0; }
+.aura-item .aura-name { font-size: 13.5px; font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; line-height: 1.3; }
+.aura-item .aura-eff { font-size: 11px; color: #dbe5f2; margin-top: 3px; line-height: 1.4; word-break: keep-all; }
+.aura-item .aura-eff.dim { color: var(--muted); }
+.aura-item .eff-tag {
+  display: inline-block; font-size: 10px; font-weight: 700; line-height: 1.3;
+  padding: 0 4px; margin-right: 3px; border: 1px solid currentColor; vertical-align: middle;
+}
+.aura-item .eff-tag.eq { color: var(--gold); }
+.aura-item .eff-tag.own { color: var(--gem); }
+.aura-item.equipped { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(255, 201, 74, 0.28), 0 3px 0 #05070d; }
 .aura-item.locked .aura-name { color: var(--muted); }
-.aura-item .aura-state { font-size: 12px; color: var(--muted); white-space: nowrap; }
-.aura-item .toggle-btn { min-height: 40px; padding: 0 12px; font-size: 12px; }
-
-/* Demo monetization */
-.demo-card { border-color: #7a6220; }
-.demo-tag {
-  display: inline-block; font-size: 11px; font-weight: 700;
-  background: var(--amber); color: #1a1000; padding: 1px 6px; margin-left: 4px; vertical-align: middle;
-}
-.demo-note {
-  font-size: 12px; color: #ffd48a; background: #2b2413; border: 2px solid #6b5320;
-  padding: 8px 10px; margin-bottom: 10px; line-height: 1.45;
-}
-.ad-btn { width: 100%; margin-top: 8px; }
+.aura-item .aura-state { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.aura-item .toggle-btn { min-height: 44px; padding: 0 10px; font-size: 12px; }
+.aura-note { margin-top: 8px; font-size: 11px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
 
 /* Coupon & developer support (v3.1) */
 .coupon-row { display: flex; gap: 8px; align-items: stretch; }
@@ -601,9 +630,128 @@ canvas#forgeCanvas {
 .g-card.rar-legendary { border-color: #ffc94a; background: #3a2c0c; box-shadow: 0 0 12px rgba(255,201,74,0.7); }
 .g-card.rar-mythic { border-color: #ff8fb3; background: linear-gradient(135deg, #3d1024, #2a1348 55%, #10263d); box-shadow: 0 0 14px rgba(255,93,143,0.8); }
 @keyframes gCardPop { from { transform: scale(0.7) translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+/* ---------- v4: Splash Loading Screen ---------- */
+.loading-screen {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; padding: 26px 22px calc(26px + var(--safe-b));
+  background:
+    radial-gradient(circle at 50% 36%, #3a2a1d 0%, #1a1728 44%, #0a0d18 80%),
+    #0a0d18;
+  text-align: center; overflow: hidden;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+  touch-action: manipulation;
+}
+.loading-screen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+.loading-screen::before {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 34%;
+  background: repeating-linear-gradient(90deg, #17121e 0 22px, #1d1626 22px 44px);
+  border-top: 3px solid #2a2136; opacity: 0.85; pointer-events: none;
+}
+.ls-sword-wrap { position: relative; width: 168px; height: 168px; display: flex; align-items: center; justify-content: center; }
+.ls-glow {
+  position: absolute; inset: -6px;
+  background: radial-gradient(circle, rgba(255,201,74,0.42) 0%, rgba(255,157,60,0.16) 44%, transparent 70%);
+  animation: lsGlow 1.7s ease-in-out infinite alternate;
+}
+@keyframes lsGlow { from { transform: scale(0.88); opacity: 0.6; } to { transform: scale(1.12); opacity: 1; } }
+.ls-sword-wrap canvas {
+  position: relative; z-index: 1; width: 168px; height: 168px;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+  filter: drop-shadow(0 0 10px rgba(255, 201, 74, 0.55));
+  animation: lsFloat 2.6s ease-in-out infinite alternate;
+}
+@keyframes lsFloat { from { transform: translateY(-4px); } to { transform: translateY(4px); } }
+.ls-logo {
+  position: relative; z-index: 1;
+  font-size: 34px; font-weight: 700; color: var(--gold); letter-spacing: 1px; line-height: 1.15;
+  text-shadow: 0 3px 0 #6b3d00, 0 0 18px rgba(255, 201, 74, 0.45);
+}
+.ls-sub {
+  position: relative; z-index: 1;
+  font-family: 'Press Start 2P', 'Galmuri11', monospace;
+  font-size: 10px; letter-spacing: 2px; color: #b9c5d8;
+}
+.ls-bar {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 280px; height: 22px; margin-top: 10px;
+  background: #070b14; border: 2px solid var(--border-hi); box-shadow: 0 3px 0 #03050a;
+  overflow: hidden;
+}
+.ls-bar-fill {
+  display: block; height: 100%; width: 0%;
+  background: repeating-linear-gradient(90deg, #ffc94a 0 8px, #ff9d3c 8px 16px);
+  box-shadow: 0 0 12px rgba(255, 201, 74, 0.6);
+}
+.ls-pct { position: relative; z-index: 1; font-size: 13px; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
+.ls-tip {
+  position: relative; z-index: 1;
+  min-height: 38px; max-width: 310px; margin-top: 4px;
+  font-size: 12.5px; line-height: 1.5; color: #dbe5f2; word-break: keep-all;
+}
+.ls-start {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 280px; min-height: 56px; font-size: 18px; margin-top: 4px;
+  animation: lsStartIn 0.35s ease-out both;
+}
+.ls-start[hidden] { display: none; }
+@keyframes lsStartIn { from { opacity: 0; transform: translateY(8px) scale(0.96); } to { opacity: 1; transform: none; } }
+.ls-skip { position: relative; z-index: 1; font-size: 11px; color: var(--muted); min-height: 16px; }
+
+/* ---------- v4: Tutorial Guide Overlay ---------- */
+.tut-bg {
+  position: fixed; inset: 0; z-index: 70; padding: 18px;
+  background: rgba(4, 7, 14, 0.86);
+  display: none; align-items: center; justify-content: center;
+}
+.tut-bg.open { display: flex; }
+.tut-box {
+  width: 100%; max-width: 350px; max-height: 88dvh; overflow-y: auto;
+  background: var(--panel); border: 3px solid var(--gold);
+  box-shadow: 0 6px 0 #05070d, 0 0 28px rgba(255, 201, 74, 0.22);
+  padding: 14px 16px 16px; text-align: center;
+  animation: tutPop 0.22s ease-out both;
+}
+@keyframes tutPop { from { transform: translateY(10px) scale(0.97); opacity: 0; } to { transform: none; opacity: 1; } }
+.tut-head { display: flex; justify-content: space-between; align-items: center; min-height: 44px; margin: -6px -6px 2px 0; }
+.tut-stepno { font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: 0.4px; }
+.tut-close {
+  width: 44px; height: 44px; padding: 0; flex: none;
+  background: transparent; border: 0; color: var(--muted);
+  font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer;
+}
+.tut-close:active { color: var(--text); }
+.tut-ico { font-size: 46px; line-height: 1.1; margin-bottom: 4px; filter: drop-shadow(0 0 10px rgba(255, 201, 74, 0.35)); }
+.tut-title { margin: 0 0 8px; font-size: 19px; color: var(--gold); line-height: 1.3; word-break: keep-all; }
+.tut-desc { margin: 0 0 12px; font-size: 13.5px; line-height: 1.65; color: var(--text); word-break: keep-all; }
+.tut-desc b { color: var(--gold); }
+.tut-dots { display: flex; gap: 6px; justify-content: center; margin-bottom: 14px; }
+.tut-dot { width: 22px; height: 5px; display: block; background: #33415e; }
+.tut-dot.on { background: var(--gold); }
+.tut-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; }
+.tut-actions .px-btn { min-height: 50px; font-size: 14px; }
+.px-btn.ghost { border-color: var(--border-hi); background: var(--panel-3); color: var(--muted); box-shadow: 0 3px 0 #05070d; }
+
+/* v4: Support card footer */
+.support-foot { margin: 8px 0 0; font-size: 11px; color: var(--muted); line-height: 1.4; text-align: center; word-break: keep-all; }
 </style>
 </head>
 <body>
+<!-- v4: Splash / Loading Screen -->
+<div class="loading-screen" id="loadingScreen" aria-label="픽셀 검 키우기 로딩 화면">
+  <div class="ls-sword-wrap">
+    <div class="ls-glow"></div>
+    <canvas id="splashSword" width="336" height="336"></canvas>
+  </div>
+  <div class="ls-logo">픽셀 검 키우기</div>
+  <div class="ls-sub">PIXEL SWORD FORGE</div>
+  <div class="ls-bar"><i class="ls-bar-fill" id="lsBarFill"></i></div>
+  <div class="ls-pct" id="lsPct">0%</div>
+  <div class="ls-tip" id="lsTip"></div>
+  <button class="px-btn gold ls-start" id="btnGameStart" type="button" hidden>게임 시작</button>
+  <div class="ls-skip" id="lsSkipHint">화면을 탭하면 바로 스킵</div>
+</div>
+
 <div class="shell">
   <!-- Top HUD: 3 resource slots -->
   <header class="topbar">
@@ -619,6 +767,7 @@ canvas#forgeCanvas {
       <span class="r-ico">💎</span>
       <div class="r-body"><span class="r-lbl">보석</span><span class="r-val" id="uiGem">0</span></div>
     </div>
+    <button class="help-btn" id="btnHelp" type="button" aria-label="플레이 가이드 다시 보기" title="플레이 가이드">?</button>
   </header>
 
   <main class="content">
@@ -636,6 +785,7 @@ canvas#forgeCanvas {
         </div>
         <button class="boss-jump" id="btnBoss" type="button"><span id="uiBossLabel">👑 보스</span></button>
       </div>
+      <div class="aura-badge" id="auraBadge"></div>
 
       <div class="arena-wrap" id="arenaWrap">
         <canvas id="arena" width="640" height="400"></canvas>
@@ -761,6 +911,13 @@ canvas#forgeCanvas {
         <div id="gemShopList"></div>
       </div>
 
+      <div class="card aura-card">
+        <h2 class="card-title"><span>✨ 검 오라 컬렉션</span><span class="card-sub" id="auraCount">0 / 4 보유</span></h2>
+        <div class="aura-summary" id="auraSummary"></div>
+        <div id="auraGrid"></div>
+        <div class="aura-note">보유한 오라는 장착하지 않아도 <b>보유 효과</b>가 적용돼요 · 장착하면 <b>장착 효과</b>가 추가됩니다.</div>
+      </div>
+
       <div class="card coupon-card">
         <h2 class="card-title"><span>🎟️ 쿠폰 코드</span><span class="card-sub">1회 한정 · 대소문자 무관</span></h2>
         <div class="coupon-row">
@@ -772,31 +929,11 @@ canvas#forgeCanvas {
       </div>
 
       <div class="card support-card">
-        <h2 class="card-title"><span>☕ 개발자 후원</span><span class="card-sub">커피 한 잔 응원</span></h2>
-        <p class="support-desc">픽셀 검 키우기가 재밌었다면 커피 한 잔으로 응원해 주세요. 후원 링크(Ko-fi·크몽 등)가 등록되면 이 버튼으로 바로 이동해요.</p>
-        <button class="px-btn ok support-btn" id="btnSupport" type="button">☕ 개발자 후원 / 쿠폰 받기</button>
-        <a class="px-btn ok support-btn" id="btnSupportLink" target="_blank" rel="noopener noreferrer" hidden>☕ 개발자 후원 / 쿠폰 받기</a>
-      </div>
-
-      <div class="card">
-        <h2 class="card-title"><span>✨ 검 오라 컬렉션</span><span class="card-sub" id="auraCount">0 / 4 보유</span></h2>
-        <div id="auraGrid"></div>
-      </div>
-
-      <div class="card demo-card">
-        <h2 class="card-title">
-          <span>🛒 유료 상점<span class="demo-tag">DEMO</span></span>
-          <span class="card-sub">시뮬레이션</span>
-        </h2>
-        <div class="demo-note">
-          💡 이 영역은 <b>수익화 UI 데모</b>입니다. 어떤 버튼을 눌러도 <b>실제 돈이 결제되지 않아요</b> —
-          확인 창을 거쳐 데모 보석만 지급됩니다.
-        </div>
-        <div id="demoShopList"></div>
-        <button class="px-btn gem ad-btn" id="adRewardBtn" type="button">
-          <span>📺 광고 보고 보석 20개 받기 (데모)</span>
-          <span class="sub">3초 데모 카운트</span>
-        </button>
+        <h2 class="card-title"><span>☕ 개발자 후원하기</span><span class="card-sub">커피 한 잔으로 응원</span></h2>
+        <p class="support-desc">픽셀 검 키우기는 결제도 광고도 없이 무료로 즐길 수 있어요. 재밌게 플레이했다면 커피 한 잔으로 개발자를 응원해 주세요!</p>
+        <button class="px-btn ok support-btn" id="btnSupport" type="button">☕ 개발자 후원하기</button>
+        <a class="px-btn ok support-btn" id="btnSupportLink" target="_blank" rel="noopener noreferrer" hidden>☕ 개발자 후원하기</a>
+        <p class="support-foot">후원은 자발적인 응원이며 게임 내 보상과는 무관해요.</p>
       </div>
     </section>
 
@@ -886,13 +1023,18 @@ canvas#forgeCanvas {
   <div class="modal-box" id="modalBox"></div>
 </div>
 
+<!-- v4: Tutorial Guide Overlay -->
+<div class="tut-bg" id="tutBg" role="dialog" aria-modal="true" aria-label="플레이 가이드">
+  <div class="tut-box" id="tutBox"></div>
+</div>
+
 <script>
 (() => {
   'use strict';
 
-  /* ---------- v3.1 Coupon & Developer Support Config ----------
+  /* ---------- v3.1 / v4 Coupon & Developer Support Config ----------
      SUPPORT_URL: Ko-fi / Buy Me a Coffee / 크몽 링크를 그대로 넣으면 후원 버튼이 실제 <a href> 링크가 되어 바로 열립니다.
-                  (링크가 비어 있으면 '후원 링크 연결 준비 중' 안내 모달만 뜹니다. 결제·계좌번호 없음)
+                  (링크가 비어 있으면 '후원 링크 준비 중입니다 — 플레이해 주셔서 감사합니다!' 안내 모달만 뜹니다. 결제·계좌번호 없음)
      NOTE: 새 쿠폰 추가 방법 — 아래 COUPONS에 '코드': { gem, stone, scroll } 형태로 한 줄만 추가하면 끝!
            (코드는 대소문자·공백 무관, 1회 한정. 사용 기록은 ps_coupons_used 키에 저장)
      NOTE: 이 페이지는 정적 JS라 소스에서 쿠폰 코드를 누구나 볼 수 있습니다. 유료 판매 등 보안이 필요한 쿠폰은 추후 서버 검증(백엔드)으로 옮겨야 합니다. */
@@ -936,15 +1078,27 @@ canvas#forgeCanvas {
     { id: 'dragon', name: '고대 드래곤',   c1: '#d92f42', c2: '#6e1423', eye: '#ffe033' }
   ];
 
-  /* ---------- Sword Aura Skins (gem gacha / equip) ---------- */
+  /* ---------- Sword Aura Skins (gem gacha / equip) ----------
+     v4: every aura now has REAL combat performance.
+       equip: equipped effect (only while equipped) / own: codex owned effect (applies whenever owned).
+       atk/crit/gold/cdr are % values wired into getAtk / getCritChance / getGoldMult / skillCdMax. */
   const AURAS = {
-    none:      { id: 'none',      name: '오라 없음',        color: null },
-    flame:     { id: 'flame',     name: '붉은 화염 오라',   color: '#ff5a2b', color2: '#ffd166' },
-    lightning: { id: 'lightning', name: '푸른 번개 오라',   color: '#3ec6ff', color2: '#e6f7ff' },
-    holy:      { id: 'holy',      name: '황금 신성 오라',   color: '#ffd23f', color2: '#fff6c2' },
-    void:      { id: 'void',      name: '보라 공허 오라',   color: '#a66bff', color2: '#e2ccff' }
+    none:      { id: 'none',      name: '오라 없음',        rarity: 'none',      rarityName: '',   color: null,      color2: null,      equip: {},                               own: {} },
+    flame:     { id: 'flame',     name: '붉은 화염 오라',   rarity: 'common',    rarityName: '일반', color: '#ff5a2b', color2: '#ffd166', equip: { atk: 10 },                      own: { atk: 3 } },
+    lightning: { id: 'lightning', name: '푸른 번개 오라',   rarity: 'rare',      rarityName: '희귀', color: '#3ec6ff', color2: '#e6f7ff', equip: { atk: 18, gold: 25 },            own: { atk: 5 } },
+    holy:      { id: 'holy',      name: '황금 신성 오라',   rarity: 'epic',      rarityName: '영웅', color: '#ffd23f', color2: '#fff6c2', equip: { atk: 30, crit: 12 },            own: { atk: 8 } },
+    void:      { id: 'void',      name: '보라 공허 오라',   rarity: 'legendary', rarityName: '전설', color: '#a66bff', color2: '#e2ccff', equip: { atk: 55, cdr: 15, gold: 40 },   own: { atk: 12 } }
   };
   const GACHA_AURAS = ['flame', 'lightning', 'holy', 'void'];
+  function auraEffectText(aura, kind) {
+    const e = (aura && aura[kind]) || {};
+    const parts = [];
+    if (e.atk) parts.push(`공격력 +${e.atk}%`);
+    if (e.crit) parts.push(`치명타 확률 +${e.crit}%`);
+    if (e.gold) parts.push(`골드 +${e.gold}%`);
+    if (e.cdr) parts.push(`스킬 쿨감 ${e.cdr}%`);
+    return parts.join(' · ') || '없음';
+  }
 
   /* ---------- v3: Skill Catalog (5 rarities, 18 skills) ---------- */
   const RARITY_ORDER = ['common', 'rare', 'epic', 'legendary', 'mythic'];
@@ -1042,7 +1196,9 @@ canvas#forgeCanvas {
     skPityL: 'ps_skill_pity_legend', skPityM: 'ps_skill_pity_mythic',
     skFreeDate: 'ps_skill_free_date', skPulls: 'ps_skill_pulls',
     // ---- v3.1 coupon key ----
-    couponsUsed: 'ps_coupons_used'
+    couponsUsed: 'ps_coupons_used',
+    // ---- v4 tutorial guide key ----
+    tutorialDone: 'ps_tutorial_done'
   };
   function skLvKey(id) { return 'ps_skill_lv_' + id; }
   function readNum(key, def) {
@@ -1100,7 +1256,9 @@ canvas#forgeCanvas {
     skFreeDate: readStr(K.skFreeDate, ''),
     skPulls: Math.max(0, Math.floor(readNum(K.skPulls, 0))),
     // ---- v3.1 coupon state (comma-joined uppercase codes) ----
-    couponsUsed: readStr(K.couponsUsed, '').split(',').map((s) => s.trim().toUpperCase()).filter(Boolean)
+    couponsUsed: readStr(K.couponsUsed, '').split(',').map((s) => s.trim().toUpperCase()).filter(Boolean),
+    // ---- v4 tutorial guide (shown once on first visit) ----
+    tutorialDone: readNum(K.tutorialDone, 0) === 1
   };
   if (state.maxSword < state.sword) state.maxSword = state.sword;
   if (!AURAS[state.aura] || state.aura === 'none') state.aura = 'none';
@@ -1154,6 +1312,27 @@ canvas#forgeCanvas {
   }
   function equippedAuraId() {
     return state.aura && state.aura !== 'none' && hasAura(state.aura) ? state.aura : null;
+  }
+  // v4: total aura bonuses = owned effects (all owned auras) + equipped effect (if equipped)
+  let _auraBonusKey = '';
+  let _auraBonus = { atk: 0, crit: 0, gold: 0, cdr: 0 };
+  function auraBonus() {
+    const key = (state.aura || 'none') + '|' + (state.auraOwned || '');
+    if (key === _auraBonusKey) return _auraBonus;
+    const b = { atk: 0, crit: 0, gold: 0, cdr: 0 };
+    for (const id of ownedAuras()) {
+      const o = AURAS[id] && AURAS[id].own;
+      if (!o) continue;
+      b.atk += o.atk || 0; b.crit += o.crit || 0; b.gold += o.gold || 0; b.cdr += o.cdr || 0;
+    }
+    const eq = equippedAuraId();
+    if (eq) {
+      const e = AURAS[eq].equip;
+      b.atk += e.atk || 0; b.crit += e.crit || 0; b.gold += e.gold || 0; b.cdr += e.cdr || 0;
+    }
+    _auraBonusKey = key;
+    _auraBonus = b;
+    return b;
   }
   function buffActive() {
     const now = Date.now();
@@ -1228,6 +1407,8 @@ canvas#forgeCanvas {
     const upMult = 1 + state.uAtk * 0.22;
     const colMult = 1 + codexBonusPct() / 100;
     let mult = upMult * colMult;
+    const ab = auraBonus();
+    if (ab.atk) mult *= 1 + ab.atk / 100;              // v4: 오라 장착+보유 공격력
     if (rageTimer > 0) mult *= 1.8;                    // 흡혈 광폭화
     if (ironWillTimer > 0) mult *= 1 + ironWillPct();  // 강철의 의지
     return Math.max(1, Math.round(base * mult));
@@ -1241,10 +1422,13 @@ canvas#forgeCanvas {
     return s;
   }
   function getCritChance() {
-    return Math.min(80, 10 + state.uCrit * 4 + (rageTimer > 0 ? 25 : 0));
+    const base = Math.min(80, 10 + state.uCrit * 4 + (rageTimer > 0 ? 25 : 0));
+    return Math.min(100, base + auraBonus().crit);     // v4: 오라 치명타 확률
   }
   function getGoldMult() {
     let m = 1 + state.uGold * 0.25;
+    const ab = auraBonus();
+    if (ab.gold) m *= 1 + ab.gold / 100;               // v4: 오라 골드 획득
     if (buffActive().gold) m *= 2;
     if (goldBombTimer > 0) m *= 2;
     if (rageTimer > 0) m *= 1.5;
@@ -1268,7 +1452,7 @@ canvas#forgeCanvas {
   /* ---------- v3 Skill helpers ---------- */
   function skillLv(id) { return state.skLv[id] || 1; }
   function skillCdMax(id, lv = skillLv(id)) {
-    return SKILL_DEFS[id].cd * (1 - 0.02 * (lv - 1));
+    return SKILL_DEFS[id].cd * (1 - 0.02 * (lv - 1)) * (1 - auraBonus().cdr / 100); // v4: 오라 스킬 쿨감
   }
   function ironWillPct() { return 0.25 + 0.04 * (skillLv('iron_will') - 1); }
   function isOwned(id) { return state.skOwned.includes(id); }
@@ -2241,28 +2425,8 @@ canvas#forgeCanvas {
         showToast('버프 ON! 10분간 2배속 + 골드 2배');
       } },
     { id: 'box', ico: '🎁', name: '랜덤 보석 상자', desc: '보석 40~150개 또는 강화석이 랜덤으로!', price: 50, btn: '50 💎', special: 'box' },
-    { id: 'gacha', ico: '✨', name: '스킨 오라 뽑기', desc: '4종 오라 중 1종 획득 · 중복 없음 (전부 보유 시 40💎 환급)', price: 80, btn: '80 💎', special: 'gacha' }
+    { id: 'gacha', ico: '✨', name: '스킨 오라 뽑기', desc: '4종 오라 중 1종 획득 · 장착하면 전투 버프, 보유만 해도 공격력 증가! (전부 보유 시 40💎 환급)', price: 80, btn: '80 💎', special: 'gacha' }
   ];
-
-  /* ---------- Demo Monetization Packages (NO real payment) ---------- */
-  const DEMO_ITEMS = [
-    { id: 'starter', ico: '🔥', name: '초보자 스타터 팩', tag: '1회 한정', desc: '보석 300 + 방지 주문서 5장 + 강화석 100', price: '₩3,300', limitOnce: true,
-      grant: () => { state.gem += 300; state.scroll += 5; state.stone += 100; state.starterBought = true; } },
-    { id: 'g100', ico: '💎', name: '보석 100개', desc: '보석 100개 즉시 지급', price: '₩1,100',
-      grant: () => { state.gem += 100; } },
-    { id: 'g550', ico: '💎', name: '보석 550개', tag: '+10% 보너스', desc: '보석 550개 즉시 지급', price: '₩5,500',
-      grant: () => { state.gem += 550; } },
-    { id: 'g1200', ico: '💎', name: '보석 1,200개', tag: '+20% 보너스', desc: '보석 1,200개 즉시 지급', price: '₩11,000',
-      grant: () => { state.gem += 1200; } }
-  ];
-  const AD_DAILY_LIMIT = 3;
-  const AD_REWARD = 20;
-
-  function adLeftToday() {
-    const today = dateStr();
-    const used = state.adDate === today ? state.adCount : 0;
-    return Math.max(0, AD_DAILY_LIMIT - used);
-  }
 
   function updateShopTimers() {
     const el = document.querySelector('[data-buff-desc]');
@@ -2343,11 +2507,29 @@ canvas#forgeCanvas {
     });
     updateShopTimers();
 
-    // --- Aura collection ---
+    // --- Aura collection (v4: rarity + equip/owned combat effects) ---
     const ag = document.getElementById('auraGrid');
     ag.innerHTML = '';
     const ownedCount = GACHA_AURAS.filter(hasAura).length;
     setTxt('auraCount', `${ownedCount} / 4 보유`);
+    const sumEl = document.getElementById('auraSummary');
+    if (sumEl) {
+      const ab = auraBonus();
+      const eqId = equippedAuraId();
+      const totalParts = [];
+      if (ab.atk) totalParts.push(`공격력 +${ab.atk}%`);
+      if (ab.crit) totalParts.push(`치명타 확률 +${ab.crit}%`);
+      if (ab.gold) totalParts.push(`골드 +${ab.gold}%`);
+      if (ab.cdr) totalParts.push(`스킬 쿨감 ${ab.cdr}%`);
+      if (!ownedCount) {
+        sumEl.innerHTML = '<span class="as-line">아직 보유한 오라가 없어요.</span>'
+          + '<span class="as-line">보석 상점의 <b>✨ 스킨 오라 뽑기</b>로 획득하면 <b>보유 효과</b>가 바로 적용되고, 장착하면 <b>장착 효과</b>가 추가돼요!</span>';
+      } else {
+        const eqName = eqId ? AURAS[eqId].name : '없음 (보유 효과만 적용 중)';
+        sumEl.innerHTML = `<span class="as-line">장착 중: <b>${eqName}</b></span>`
+          + `<span class="as-line as-bonus">현재 오라 총 버프: ${totalParts.join(' · ') || '없음'}</span>`;
+      }
+    }
     ['none', ...GACHA_AURAS].forEach((id) => {
       const a = AURAS[id];
       const owned = id === 'none' || hasAura(id);
@@ -2355,7 +2537,18 @@ canvas#forgeCanvas {
       const row = document.createElement('div');
       row.className = 'aura-item' + (eq ? ' equipped' : '') + (owned ? '' : ' locked');
       const dot = id === 'none' ? '#5a6a85' : a.color;
-      row.innerHTML = `<span class="aura-dot" style="background:${dot}"></span><span class="aura-name">${a.name}</span>`;
+      if (id === 'none') {
+        row.innerHTML = `<span class="aura-dot" style="background:${dot}"></span>`
+          + '<div class="aura-body"><div class="aura-name">오라 없음</div>'
+          + '<div class="aura-eff dim">오라 버프 없이 기본 능력치로 싸워요</div></div>';
+      } else {
+        row.innerHTML = `<span class="aura-dot" style="background:${dot}"></span>`
+          + '<div class="aura-body">'
+          + `<div class="aura-name"><span class="rar-tag rar-text-${a.rarity}">${a.rarityName}</span>${a.name}</div>`
+          + `<div class="aura-eff"><span class="eff-tag eq">장착</span>${auraEffectText(a, 'equip')}</div>`
+          + `<div class="aura-eff"><span class="eff-tag own">보유</span>${auraEffectText(a, 'own')}</div>`
+          + '</div>';
+      }
       if (!owned) {
         const s = document.createElement('span');
         s.className = 'aura-state';
@@ -2380,39 +2573,12 @@ canvas#forgeCanvas {
           state.aura = eq ? 'none' : id;
           flushSaves();
           renderAllUI();
-          showToast(eq ? '오라를 껐어요' : `${a.name} 장착!`);
+          showToast(eq ? '오라를 껐어요' : `${a.name} 장착! ${auraEffectText(a, 'equip')}`);
         });
         row.appendChild(b);
       }
       ag.appendChild(row);
     });
-
-    // --- Demo packages ---
-    const ds = document.getElementById('demoShopList');
-    ds.innerHTML = '';
-    DEMO_ITEMS.forEach((it) => {
-      const soldout = it.limitOnce && state.starterBought;
-      const row = document.createElement('div');
-      row.className = 'shop-item demo-item';
-      row.innerHTML = `
-        <div class="s-ico">${it.ico}</div>
-        <div class="s-body">
-          <div class="s-name">${it.name}${it.tag ? `<span class="tag">${it.tag}</span>` : ''}</div>
-          <div class="s-desc">${it.desc}</div>
-        </div>
-        <button class="px-btn gold demo-btn" type="button" ${soldout ? 'disabled' : ''}>
-          <span>${soldout ? '구매 완료' : '구매 (데모)'}</span>
-          <span class="sub">${it.price}</span>
-        </button>
-      `;
-      row.querySelector('button').addEventListener('click', () => confirmDemoPurchase(it));
-      ds.appendChild(row);
-    });
-
-    const adBtn = document.getElementById('adRewardBtn');
-    const leftCount = adLeftToday();
-    adBtn.disabled = leftCount <= 0;
-    adBtn.innerHTML = `<span>📺 광고 보고 보석 ${AD_REWARD}개 받기 (데모)</span><span class="sub">${leftCount > 0 ? `오늘 남은 횟수 ${leftCount} / ${AD_DAILY_LIMIT} · 3초 데모 카운트` : '오늘 횟수 소진 · 내일 다시!'}</span>`;
   }
 
   /* ---------- Gem shop actions ---------- */
@@ -2454,10 +2620,12 @@ canvas#forgeCanvas {
     const au = AURAS[pick];
     openModal({
       title: '✨ 새로운 오라 획득!',
-      bodyHtml: `<div class="gacha-result" style="color:${au.color}">${au.name}</div><p>검 주변에 실제로 이펙트가 나타나요.<br>지금 바로 장착해 볼까요?</p>`,
+      bodyHtml: `<div class="gacha-result" style="color:${au.color}">${au.rarityName} · ${au.name}</div>`
+        + `<p><b>장착 효과</b>: ${auraEffectText(au, 'equip')}<br><b>보유 효과</b>: ${auraEffectText(au, 'own')} (보유하는 동안 항상 적용)</p>`
+        + '<p>검 주변에 실제로 이펙트가 나타나고, 장착하면 전투 버프가 적용돼요.<br>지금 바로 장착해 볼까요?</p>',
       actions: [
         { label: '닫기', onClick: closeModal },
-        { label: '장착하기', cls: 'gold', onClick: () => { state.aura = pick; flushSaves(); closeModal(); renderAllUI(); showToast(`${au.name} 장착!`); } }
+        { label: '장착하기', cls: 'gold', onClick: () => { state.aura = pick; flushSaves(); closeModal(); renderAllUI(); showToast(`${au.name} 장착! ${auraEffectText(au, 'equip')}`); } }
       ]
     });
   }
@@ -2503,74 +2671,6 @@ canvas#forgeCanvas {
     return body;
   }
 
-  /* ---------- Demo Monetization: simulated checkout (NO real charge) ---------- */
-  // NOTE: To swap in real IAP later, replace confirmDemoPurchase()'s grant step
-  // with the store SDK purchase callback (e.g. RevenueCat / StoreKit / Play Billing)
-  // and remove the DEMO badge in the HTML.
-  function confirmDemoPurchase(item) {
-    if (item.limitOnce && state.starterBought) { showToast('이미 1회 구매 완료된 팩이에요'); return; }
-    openModal({
-      badge: 'DEMO · 실제 결제 없음',
-      title: item.name,
-      bodyHtml: `
-        <p class="modal-price">${item.price}</p>
-        <p>${item.desc}</p>
-        <p class="modal-warn">체험 모드(실제 결제 안 됨)입니다.<br>확인을 누르면 데모 보상만 지급되며, 실제 돈은 결제되지 않아요.</p>`,
-      actions: [
-        { label: '취소', onClick: closeModal },
-        { label: '데모 보상 받기', cls: 'gold', onClick: () => {
-          if (item.limitOnce && state.starterBought) { closeModal(); return; }
-          item.grant();
-          flushSaves();
-          closeModal();
-          renderAllUI();
-          sfx.great();
-          showToast('데모 보상 지급 완료! (실제 결제 없음)');
-        } }
-      ]
-    });
-  }
-
-  // NOTE: Reward-ad slot — replace the 3s demo countdown with a real rewarded-ad SDK callback.
-  function openAdModal() {
-    if (adLeftToday() <= 0) { showToast('오늘 광고 보상 횟수를 다 썼어요'); return; }
-    let left = 3;
-    openModal({
-      badge: 'DEMO · 실제 광고 아님',
-      title: `📺 광고 보고 보석 ${AD_REWARD}개 받기`,
-      bodyHtml: `<div class="ad-count" id="adCountdown">광고 재생 중... <b>3</b>초</div><p class="modal-warn">실제 광고가 아닌 데모 카운트다운이에요.</p>`,
-      actions: [
-        { label: '닫기', onClick: closeModal },
-        { label: '보상 받기 (3초)', cls: 'gold', disabled: true, id: 'adClaimBtn', onClick: () => {
-          if (left > 0) return;
-          const today = dateStr();
-          if (state.adDate !== today) { state.adDate = today; state.adCount = 0; }
-          state.adCount += 1;
-          state.gem += AD_REWARD;
-          flushSaves();
-          closeModal();
-          renderAllUI();
-          sfx.gem();
-          showToast(`보석 +${AD_REWARD}개 획득! (데모 보상)`);
-        } }
-      ]
-    });
-    const claimBtn = document.getElementById('adClaimBtn');
-    const cd = document.getElementById('adCountdown');
-    modalTimer = setInterval(() => {
-      left -= 1;
-      if (left > 0) {
-        if (cd) cd.innerHTML = `광고 재생 중... <b>${left}</b>초`;
-        if (claimBtn) claimBtn.textContent = `보상 받기 (${left}초)`;
-      } else {
-        clearInterval(modalTimer);
-        modalTimer = null;
-        if (cd) cd.innerHTML = `광고 시청 완료! <b>보석 ${AD_REWARD}개</b>를 받으세요.`;
-        if (claimBtn) { claimBtn.disabled = false; claimBtn.textContent = `보상 받기 (+${AD_REWARD}💎)`; }
-      }
-    }, 1000);
-  }
-  document.getElementById('adRewardBtn').addEventListener('click', openAdModal);
   modalBg.addEventListener('click', (e) => { if (e.target === modalBg) closeModal(); });
 
   /* ---------- Codex ---------- */
@@ -2662,6 +2762,8 @@ canvas#forgeCanvas {
     for (const sid of state.skOwned) save(skLvKey(sid), state.skLv[sid] || 1);
     // v3.1 coupon usage
     save(K.couponsUsed, state.couponsUsed.join(','));
+    // v4 tutorial guide (1 = already seen)
+    save(K.tutorialDone, state.tutorialDone ? 1 : 0);
     dirtySave = false;
     saveAcc = 0;
   }
@@ -2704,6 +2806,36 @@ canvas#forgeCanvas {
     const isBoss = isBossStage(state.stage);
     bossBtn.disabled = isBoss;
     setTxt('uiBossLabel', isBoss ? '보스전 중' : '👑 보스');
+    updateAuraBadge();
+  }
+
+  // v4: battle-screen badge summarizing active aura buffs (owned + equipped)
+  function updateAuraBadge() {
+    const el = document.getElementById('auraBadge');
+    if (!el) return;
+    const eq = equippedAuraId();
+    const ab = auraBonus();
+    const parts = [];
+    if (ab.atk) parts.push(`공격력 +${ab.atk}%`);
+    if (ab.crit) parts.push(`치명타 +${ab.crit}%`);
+    if (ab.gold) parts.push(`골드 +${ab.gold}%`);
+    if (ab.cdr) parts.push(`스킬 쿨감 ${ab.cdr}%`);
+    const owned = ownedAuras().filter((id) => AURAS[id] && AURAS[id].color);
+    if (eq) {
+      const a = AURAS[eq];
+      el.className = 'aura-badge';
+      el.innerHTML = `<span class="ab-dot" style="background:${a.color}"></span>`
+        + `<span class="ab-name">${a.name}</span>`
+        + `<span class="ab-effect">${parts.join(' · ') || '효과 없음'}</span>`;
+    } else if (owned.length) {
+      el.className = 'aura-badge';
+      el.innerHTML = '<span class="ab-name">오라 보유 효과</span>'
+        + `<span class="ab-effect">${parts.join(' · ') || '없음'}</span>`
+        + '<span style="color:var(--muted);font-weight:400">· 장착하면 장착 효과 추가!</span>';
+    } else {
+      el.className = 'aura-badge none';
+      el.textContent = '✨ 오라 미보유 — 보석 상점에서 오라를 뽑아 장착하면 전투 버프!';
+    }
   }
 
   function renderForge() {
@@ -3437,12 +3569,13 @@ canvas#forgeCanvas {
   });
 
   // Support button: SUPPORT_URL이 채워지면 실제 <a href> 후원 링크로 바뀌고, 비어 있으면 안내 모달을 띄웁니다.
-  // (window.open은 Pickle 앱에서 동작하지 않아 <a href>만 사용합니다.)
+  // (새 창 열기 API 대신 <a href> 링크만 사용합니다.)
   document.getElementById('btnSupport').addEventListener('click', () => {
     openModal({
       badge: '후원 · 준비 중',
-      title: '☕ 개발자 후원 / 쿠폰 받기',
-      bodyHtml: '<p>후원 링크 연결 준비 중 (Ko-fi·크몽 링크 등록 시 바로 이동)</p>'
+      title: '☕ 개발자 후원하기',
+      bodyHtml: '<p>후원 링크 준비 중입니다 — 플레이해 주셔서 감사합니다!</p>'
+        + '<p>Buy Me a Coffee · Ko-fi 링크가 등록되면 이 버튼으로 바로 이동해요.</p>'
         + '<p class="modal-warn">지금은 후원이 진행되지 않아요. 실제 결제나 계좌·개인정보 입력을 요구하지 않습니다.</p>',
       actions: [{ label: '확인', cls: 'gold', onClick: closeModal }]
     });
@@ -3509,10 +3642,140 @@ canvas#forgeCanvas {
   window.addEventListener('pagehide', flushSaves);
   document.addEventListener('visibilitychange', () => { if (document.hidden) flushSaves(); });
 
+  /* ---------- v4: Splash Loading & Tutorial Guide ---------- */
+  const LOADING_TIPS = [
+    '팁 · 화면을 연타하면 콤보가 쌓여 데미지가 최대 x2.0까지 올라가요!',
+    '팁 · 천장 게이지가 100%가 되면 다음 강화는 무조건 성공!',
+    '팁 · 오라는 장착하지 않아도 보유 효과로 공격력이 올라요!',
+    '팁 · 👑 보스 버튼으로 바로 보스에게 도전할 수 있어요!',
+    '팁 · 방지 주문서를 켜 두면 강화 실패 시 하락을 막아 줘요!'
+  ];
+  const TUTORIAL_SLIDES = [
+    { icon: '⚔️', title: '화면을 탭해 베고 골드 모으기',
+      desc: '아레나를 탭하면 검을 휘둘러 몬스터를 베어요. <b>자동 사냥도 기본 ON!</b><br>연타하면 콤보가 쌓여 데미지가 최대 <b>x2.0</b>까지 올라가요.' },
+    { icon: '⚒️', title: '모루에서 검 강화하기',
+      desc: '골드와 강화석으로 검을 강화해 <b>+15 태초의 창세검</b>까지 키워요.<br>천장 게이지 <b>100%면 확정 성공</b>, 방지 주문서를 켜면 실패해도 단계가 떨어지지 않아요!' },
+    { icon: '🎲', title: '스킬·오라 뽑기로 폭풍 성장',
+      desc: '보석으로 <b>스킬을 뽑아 6칸에 장착</b>하고, <b>오라를 뽑아 장착</b>하면 공격력·골드·치명타·스킬 쿨감 버프가 실제 전투에 적용돼요.<br>오라는 <b>보유만 해도 공격력 보너스</b>!' },
+    { icon: '👑', title: '보스 도전 & 다음 스테이지 돌파!',
+      desc: '몬스터 5마리를 베거나 <b>👑 보스 버튼</b>으로 바로 보스에 도전하세요.<br>보스를 잡으면 보석과 함께 <b>다음 스테이지</b>가 열려요!' }
+  ];
+  const LOADING_MS = 1400;
+  const loadingScreen = document.getElementById('loadingScreen');
+  const lsBarFill = document.getElementById('lsBarFill');
+  const lsPct = document.getElementById('lsPct');
+  const lsTip = document.getElementById('lsTip');
+  const btnGameStart = document.getElementById('btnGameStart');
+  const lsSkipHint = document.getElementById('lsSkipHint');
+  const tutBg = document.getElementById('tutBg');
+  const tutBox = document.getElementById('tutBox');
+  let loadingDone = false;
+  let gameStarted = false;
+  let loadingRaf = 0;
+  let loadingStartTs = 0;
+  let tipIdx = 0;
+  let tutIdx = 0;
+
+  function drawSplashSword(t) {
+    const cv = document.getElementById('splashSword');
+    if (!cv) return;
+    const c = cv.getContext('2d');
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.imageSmoothingEnabled = false;
+    c.clearRect(0, 0, cv.width, cv.height);
+    c.setTransform(2, 0, 0, 2, 0, 0);
+    drawPixelSword(c, 84, 118, 4.0, SWORDS[15], -0.42 + Math.sin(t * 1.1) * 0.06, t, 'holy');
+  }
+  function setLoadingProgress(pct) {
+    const p = Math.max(0, Math.min(100, Math.round(pct)));
+    lsBarFill.style.width = p + '%';
+    lsPct.textContent = p + '%';
+  }
+  function finishLoading() {
+    if (loadingDone) return;
+    loadingDone = true;
+    setLoadingProgress(100);
+    btnGameStart.hidden = false;
+    lsSkipHint.style.visibility = 'hidden';
+    drawSplashSword(performance.now() / 1000);
+    if (loadingRaf) { cancelAnimationFrame(loadingRaf); loadingRaf = 0; }
+  }
+  function loadingFrame(ts) {
+    if (!loadingStartTs) loadingStartTs = ts;
+    const elapsed = ts - loadingStartTs;
+    if (!loadingDone) {
+      drawSplashSword(ts / 1000);
+      setLoadingProgress((elapsed / LOADING_MS) * 100);
+      const nextTip = Math.floor(elapsed / 480) % LOADING_TIPS.length;
+      if (nextTip !== tipIdx) { tipIdx = nextTip; lsTip.textContent = LOADING_TIPS[tipIdx]; }
+      if (elapsed >= LOADING_MS) { finishLoading(); return; }
+      loadingRaf = requestAnimationFrame(loadingFrame);
+    }
+  }
+  lsTip.textContent = LOADING_TIPS[0];
+  loadingScreen.addEventListener('pointerdown', (e) => {
+    // 로딩 중 화면을 탭/클릭하면 즉시 스킵 → 게임 시작 버튼 표시
+    if (!loadingDone) { e.preventDefault(); finishLoading(); }
+  });
+  loadingScreen.addEventListener('keydown', (e) => {
+    if (!loadingDone && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); finishLoading(); }
+  });
+  btnGameStart.addEventListener('click', (e) => { e.stopPropagation(); startGame(); });
+
+  function renderTutorial() {
+    const s = TUTORIAL_SLIDES[tutIdx];
+    const last = tutIdx === TUTORIAL_SLIDES.length - 1;
+    const dots = TUTORIAL_SLIDES.map((_, i) => `<span class="tut-dot${i === tutIdx ? ' on' : ''}"></span>`).join('');
+    tutBox.innerHTML = `
+      <div class="tut-head">
+        <span class="tut-stepno">플레이 가이드 ${tutIdx + 1} / ${TUTORIAL_SLIDES.length}</span>
+        <button class="tut-close" id="tutClose" type="button" aria-label="가이드 닫기">✕</button>
+      </div>
+      <div class="tut-ico">${s.icon}</div>
+      <h3 class="tut-title">${s.title}</h3>
+      <p class="tut-desc">${s.desc}</p>
+      <div class="tut-dots">${dots}</div>
+      <div class="tut-actions">
+        <button class="px-btn ghost" id="tutSkip" type="button">건너뛰기</button>
+        <button class="px-btn ${last ? 'gold' : 'ok'}" id="tutNext" type="button">${last ? '시작하기!' : '다음'}</button>
+      </div>
+    `;
+    document.getElementById('tutSkip').addEventListener('click', () => finishTutorial(true));
+    document.getElementById('tutNext').addEventListener('click', () => {
+      if (last) finishTutorial(false);
+      else { tutIdx += 1; renderTutorial(); }
+    });
+    document.getElementById('tutClose').addEventListener('click', () => finishTutorial(true));
+  }
+  function openTutorial(withSound) {
+    tutIdx = 0;
+    renderTutorial();
+    tutBg.classList.add('open');
+    if (withSound) sfx.gem();
+  }
+  function finishTutorial(skipped) {
+    tutBg.classList.remove('open');
+    if (!state.tutorialDone) {
+      state.tutorialDone = true;
+      save(K.tutorialDone, 1);
+    }
+    showToast(skipped ? '가이드는 상단 ? 버튼으로 언제든 다시 볼 수 있어요' : '즐거운 사냥 되세요! ⚔️');
+  }
+  document.getElementById('btnHelp').addEventListener('click', () => openTutorial(false));
+
+  function startGame() {
+    if (gameStarted) return;
+    gameStarted = true;
+    loadingScreen.classList.add('hide');
+    setTimeout(() => { loadingScreen.style.display = 'none'; }, 320);
+    spawnMonster();
+    renderAllUI();
+    requestAnimationFrame(loop);
+    if (!state.tutorialDone) setTimeout(() => openTutorial(true), 240);
+  }
+
   /* ---------- Start ---------- */
-  spawnMonster();
-  renderAllUI();
-  requestAnimationFrame(loop);
+  loadingRaf = requestAnimationFrame(loadingFrame);
 })();
 </script>
 </body>
