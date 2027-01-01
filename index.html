@@ -520,7 +520,7 @@ canvas#forgeCanvas {
   position: fixed; top: 84px; left: 50%; transform: translateX(-50%);
   background: #111a2c; border: 2px solid var(--gold); color: var(--gold);
   padding: 9px 14px; font-size: 14px; font-weight: 700;
-  z-index: 50; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  z-index: 65; opacity: 0; pointer-events: none; transition: opacity 0.2s;
   max-width: calc(100% - 28px); text-align: center;
 }
 .toast.show { opacity: 1; }
@@ -758,6 +758,36 @@ canvas#forgeCanvas {
 
 /* v4: Support card footer */
 .support-foot { margin: 8px 0 0; font-size: 11px; color: var(--muted); line-height: 1.4; text-align: center; word-break: keep-all; }
+
+/* ---------- v4.2: 오라 뽑기 결과 · 후원 주소 복사 ---------- */
+.aura-gacha-card { border-color: #7a6220; }
+.pity-fill.pity-aura-epic { background: linear-gradient(90deg, #7c3aed, #c08cff, #ffd23f); }
+.pity-fill.pity-aura-void { background: linear-gradient(90deg, #4c1d95, #a66bff, #e2ccff); }
+.ag-hero { padding: 14px 10px; border: 3px solid var(--border); background: #121a2b; margin-bottom: 8px; text-align: center; }
+.ag-hero .ag-emblem { width: 60px; height: 60px; margin: 0 auto 6px; border: 3px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 30px; line-height: 1; color: #0a0f1a; text-shadow: 0 1px 0 rgba(255,255,255,0.45); }
+.ag-hero .ag-rar { font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+.ag-hero .ag-name { font-size: 20px; font-weight: 700; color: #fff; margin: 2px 0 4px; line-height: 1.25; }
+.ag-hero .ag-note { font-size: 12.5px; color: var(--gold); font-weight: 700; line-height: 1.4; word-break: keep-all; }
+.ag-hero .ag-eff { font-size: 11.5px; color: #dbe5f2; margin-top: 5px; line-height: 1.5; word-break: keep-all; }
+.ag-hero .ag-eff b { color: var(--gem); }
+.ag-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; text-align: left; }
+.ag-card { display: flex; align-items: center; gap: 6px; padding: 5px 6px; border: 2px solid var(--border); background: var(--panel-2); animation: gCardPop 0.28s ease-out both; min-width: 0; }
+.ag-card .ag-card-dot { width: 18px; height: 18px; flex: none; border: 2px solid rgba(0,0,0,0.6); }
+.ag-card .ag-card-body { min-width: 0; }
+.ag-card .ag-card-rar { font-size: 9px; font-weight: 700; line-height: 1.1; }
+.ag-card .ag-card-name { font-size: 11px; font-weight: 700; color: #fff; line-height: 1.25; word-break: keep-all; }
+.ag-card .ag-card-tag { display: inline-block; font-size: 9px; font-weight: 700; padding: 1px 4px; margin-left: 3px; vertical-align: middle; }
+.ag-card .ag-card-tag.new { background: var(--ok); color: #05210f; }
+.ag-card .ag-card-tag.dup { background: var(--gem); color: #04222a; }
+.modal-body .ag-summary { font-size: 11.5px; color: var(--gold); font-weight: 700; margin: 8px 0 4px; line-height: 1.45; word-break: keep-all; }
+.modal-body .sup-url-label { font-size: 11.5px; font-weight: 700; color: var(--gem); margin: 2px 0 4px; text-align: left; }
+.modal-body .sup-url-input { display: block; width: 100%; min-height: 48px; padding: 10px 10px; margin-bottom: 6px; background: #081019; border: 2px solid #2c6f7a; color: var(--gem); font-family: 'Galmuri11', 'Pretendard', monospace; font-size: 14px; font-weight: 700; text-align: center; letter-spacing: 0.2px; user-select: text; -webkit-user-select: text; }
+.modal-body .sup-url-input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.modal-body .support-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 50px; margin-bottom: 6px; font-size: 14px; text-decoration: none; }
+.modal-body .support-btn:last-of-type { margin-bottom: 8px; }
+.modal-body .support-copy-feedback { min-height: 16px; font-size: 11.5px; font-weight: 700; line-height: 1.4; margin: 0 0 6px; text-align: left; word-break: keep-all; }
+.modal-body .support-copy-feedback.ok { color: var(--ok); }
+.modal-body .support-copy-feedback.warn { color: var(--warn); }
 </style>
 </head>
 <body>
@@ -936,6 +966,32 @@ canvas#forgeCanvas {
         <div id="gemShopList"></div>
       </div>
 
+      <div class="card gacha-card aura-gacha-card" id="auraGachaCard">
+        <h2 class="card-title"><span>✨ 오라 뽑기</span><span class="card-sub" id="auraGachaPulls">총 0회</span></h2>
+        <div class="rate-row">
+          <span class="rate-chip" style="color:#ff8a65">화염(일반) 52%</span>
+          <span class="rate-chip" style="color:#7dd8ff">번개(희귀) 30%</span>
+          <span class="rate-chip" style="color:#ffe066">신성(영웅) 14%</span>
+          <span class="rate-chip" style="color:#c9a3ff">공허(전설) 4%</span>
+        </div>
+        <div class="pity-row">
+          <div class="pity-line">
+            <div class="pity-top"><span>영웅 이상 천장</span><b id="auraPityEpicText">0 / 20</b></div>
+            <div class="pity-track"><div class="pity-fill pity-aura-epic" id="auraPityEpicFill" style="width:0%"></div></div>
+          </div>
+          <div class="pity-line">
+            <div class="pity-top"><span>공허(전설) 천장</span><b id="auraPityVoidText">0 / 40</b></div>
+            <div class="pity-track"><div class="pity-fill pity-aura-void" id="auraPityVoidFill" style="width:0%"></div></div>
+          </div>
+        </div>
+        <div class="gacha-note">20회차마다 영웅 이상 확정(영웅 80%·공허 20%) · 40회차마다 공허 확정! 10연차는 희귀 이상 1개 확정 · 중복 오라는 등급별 보석 자동 환급(일반 +15 · 희귀 +30 · 영웅 +60 · 공허 +120 💎)</div>
+        <div class="gacha-btns">
+          <button class="px-btn ok" id="btnAuraFreeDraw" type="button"><span>🎁 오늘 무료 뽑기</span><span class="sub" id="auraFreeSub">오늘 1회 무료</span></button>
+          <button class="px-btn gold" id="btnAuraDraw1" type="button"><span>1회 뽑기</span><span class="sub">50 💎</span></button>
+        </div>
+        <button class="px-btn gem gacha10-btn" id="btnAuraDraw10" type="button"><span>✨ 10연차 뽑기 (희귀 이상 1개 확정!)</span><span class="sub">450 💎 · 10% 할인</span></button>
+      </div>
+
       <div class="card aura-card">
         <h2 class="card-title"><span>✨ 검 오라 컬렉션</span><span class="card-sub" id="auraCount">0 / 4 보유</span></h2>
         <div class="aura-summary" id="auraSummary"></div>
@@ -962,7 +1018,6 @@ canvas#forgeCanvas {
           <li>후원 감사 메시지의 <b>쿠폰 코드</b> 입력 시 즉시 적용</li>
         </ul>
         <button class="px-btn ok support-btn" id="btnSupport" type="button">☕ 개발자 후원하기</button>
-        <a class="px-btn ok support-btn" id="btnSupportLink" target="_blank" rel="noopener noreferrer" hidden>☕ 개발자 후원하기</a>
         <p class="support-foot">후원은 자발적인 응원이에요 · 후원하지 않아도 5초 안내로 편의 기능을 30분 무료 체험할 수 있어요.</p>
       </div>
     </section>
@@ -1237,7 +1292,12 @@ canvas#forgeCanvas {
     supporter: 'ps_supporter',
     boostAutoUntil: 'ps_boost_auto_until',
     boostSpeedUntil: 'ps_boost_speed_until',
-    boostSkillUntil: 'ps_boost_skill_until'
+    boostSkillUntil: 'ps_boost_skill_until',
+    // ---- v4.2 aura gacha keys (all default safely when missing) ----
+    agFreeDate: 'ps_aura_gacha_free_date',
+    agPityEpic: 'ps_aura_gacha_pity_epic',
+    agPityVoid: 'ps_aura_gacha_pity_void',
+    agPulls: 'ps_aura_gacha_pulls'
   };
   function skLvKey(id) { return 'ps_skill_lv_' + id; }
   function readNum(key, def) {
@@ -1302,7 +1362,12 @@ canvas#forgeCanvas {
     supporter: readStr(K.supporter, '0') === '1',
     boostAutoUntil: Math.max(0, Math.floor(readNum(K.boostAutoUntil, 0))),
     boostSpeedUntil: Math.max(0, Math.floor(readNum(K.boostSpeedUntil, 0))),
-    boostSkillUntil: Math.max(0, Math.floor(readNum(K.boostSkillUntil, 0)))
+    boostSkillUntil: Math.max(0, Math.floor(readNum(K.boostSkillUntil, 0))),
+    // ---- v4.2 aura gacha state (all default safely when missing) ----
+    agFreeDate: readStr(K.agFreeDate, ''),
+    agPityEpic: Math.max(0, Math.floor(readNum(K.agPityEpic, 0))),
+    agPityVoid: Math.max(0, Math.floor(readNum(K.agPityVoid, 0))),
+    agPulls: Math.max(0, Math.floor(readNum(K.agPulls, 0)))
   };
   if (state.maxSword < state.sword) state.maxSword = state.sword;
   if (!AURAS[state.aura] || state.aura === 'none') state.aura = 'none';
@@ -2705,6 +2770,155 @@ canvas#forgeCanvas {
     });
   }
 
+  /* ---------- v4.2 Aura Gacha (✨ 오라 뽑기) ----------
+     기존 AURAS·ps_aura_owned·ps_aura·#auraBadge 와 100% 호환.
+     - 확률: 화염(일반) 52% / 번개(희귀) 30% / 신성(영웅) 14% / 공허(전설) 4%
+     - 천장: 영웅 이상 20회차 확정(영웅 80% · 공허 20%) / 공허 40회차 확정
+     - 10연차: 450💎(10% 할인) + 마지막 슬롯까지 희귀 이상이 없으면 희귀 이상 1개 확정
+     - 중복: 등급별 보석 자동 환급 (일반 +15 / 희귀 +30 / 영웅 +60 / 공허 +120)
+     - 새 저장 키: ps_aura_gacha_free_date · _pity_epic · _pity_void · _pulls (없으면 기본값) */
+  const AURA_GACHA_RATE = { common: 52, rare: 30, epic: 14, legendary: 4 };
+  const AURA_GACHA_COST_1 = 50;
+  const AURA_GACHA_COST_10 = 450;
+  const AURA_GACHA_PITY_EPIC = 20;
+  const AURA_GACHA_PITY_VOID = 40;
+  const AURA_DUP_GEMS = { common: 15, rare: 30, epic: 60, legendary: 120 };
+  const AURA_RANK = { common: 1, rare: 2, epic: 3, legendary: 4 };
+  function auraIdOfRarity(rar) { return GACHA_AURAS.find((id) => AURAS[id].rarity === rar) || 'flame'; }
+  function auraFreeLeft() { return state.agFreeDate === dateStr() ? 0 : 1; }
+  function hexToRgba(hex, a) {
+    const h = String(hex || '#ffffff').replace('#', '');
+    const n = parseInt(h.length === 3 ? h.split('').map((c) => c + c).join('') : h, 16);
+    if (!Number.isFinite(n)) return `rgba(255,255,255,${a})`;
+    return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+  }
+  function rollAuraRarity() {
+    const r = Math.random() * 100;
+    if (r < AURA_GACHA_RATE.common) return 'common';
+    if (r < AURA_GACHA_RATE.common + AURA_GACHA_RATE.rare) return 'rare';
+    if (r < AURA_GACHA_RATE.common + AURA_GACHA_RATE.rare + AURA_GACHA_RATE.epic) return 'epic';
+    return 'legendary';
+  }
+  // forceMinRank: 2 = 희귀 이상 확정 (10연차 마지막 슬롯)
+  function pullAuraOne(forceMinRank = 0) {
+    state.agPityEpic += 1;
+    state.agPityVoid += 1;
+    let rar;
+    if (state.agPityVoid >= AURA_GACHA_PITY_VOID) {
+      rar = 'legendary';
+    } else if (state.agPityEpic >= AURA_GACHA_PITY_EPIC) {
+      rar = Math.random() < 0.2 ? 'legendary' : 'epic';
+    } else {
+      rar = rollAuraRarity();
+      if (forceMinRank && AURA_RANK[rar] < forceMinRank) {
+        // 희귀 30 · 영웅 14 · 공허 4 (합 48) 기준으로 재추첨 → 희귀 이상 확정
+        const r = Math.random() * 48;
+        rar = r < 30 ? 'rare' : (r < 44 ? 'epic' : 'legendary');
+      }
+    }
+    if (rar === 'legendary') { state.agPityVoid = 0; state.agPityEpic = 0; }
+    else if (rar === 'epic') { state.agPityEpic = 0; }
+    const id = auraIdOfRarity(rar);
+    state.agPulls += 1;
+    if (!hasAura(id)) {
+      addAura(id);
+      return { id, rar, isNew: true, refund: 0 };
+    }
+    const refund = AURA_DUP_GEMS[rar] || AURA_DUP_GEMS.common;
+    state.gem += refund;
+    return { id, rar, isNew: false, refund };
+  }
+  function doAuraDraw(kind) {
+    let results;
+    if (kind === 'free') {
+      if (auraFreeLeft() <= 0) { showToast('오늘 무료 오라 뽑기는 이미 사용했어요'); return; }
+      state.agFreeDate = dateStr();
+      results = [pullAuraOne(0)];
+    } else if (kind === 1) {
+      if (state.gem < AURA_GACHA_COST_1) { showToast('보석이 부족해요! (50💎 필요)'); return; }
+      state.gem -= AURA_GACHA_COST_1;
+      results = [pullAuraOne(0)];
+    } else {
+      if (state.gem < AURA_GACHA_COST_10) { showToast('보석이 부족해요! (450💎 필요)'); return; }
+      state.gem -= AURA_GACHA_COST_10;
+      results = [];
+      let hasRarePlus = false;
+      for (let i = 0; i < 10; i++) {
+        const guaranteedSlot = (i === 9 && !hasRarePlus);
+        const res = pullAuraOne(guaranteedSlot ? 2 : 0);
+        if (AURA_RANK[res.rar] >= 2) hasRarePlus = true;
+        results.push(res);
+      }
+    }
+    flushSaves();
+    renderAllUI();
+    showAuraGachaResult(results);
+  }
+  function equipAuraFromGacha(id) {
+    const au = AURAS[id];
+    if (!au || !hasAura(id)) return;
+    state.aura = id;
+    flushSaves();
+    closeModal();
+    renderAllUI();
+    sfx.gem();
+    showToast(`${au.name} 장착! ${auraEffectText(au, 'equip')}`);
+  }
+  function showAuraGachaResult(results) {
+    const bestRank = results.reduce((m, r) => Math.max(m, AURA_RANK[r.rar] || 1), 1);
+    if (bestRank >= 4) sfx.great(); else if (bestRank >= 3) sfx.succ(); else sfx.coin();
+    const totalRefund = results.reduce((s, r) => s + (r.refund || 0), 0);
+    if (totalRefund > 0) setTimeout(() => showToast(`중복 오라 → 보석 +${totalRefund}💎 자동 환급!`), 60);
+    // '바로 장착' 대상: 이번 결과 중 가장 높은 등급 (같은 등급이면 신규 우선)
+    const target = results.slice().sort((a, b) => (AURA_RANK[b.rar] - AURA_RANK[a.rar]) || ((b.isNew ? 1 : 0) - (a.isNew ? 1 : 0)))[0];
+    const pityNote = `<p class="g-pity-note">영웅 이상 천장 ${Math.min(AURA_GACHA_PITY_EPIC, state.agPityEpic)}/${AURA_GACHA_PITY_EPIC} · 공허 천장 ${Math.min(AURA_GACHA_PITY_VOID, state.agPityVoid)}/${AURA_GACHA_PITY_VOID}</p>`;
+    const actions = [
+      { label: '닫기', cls: 'ghost', onClick: closeModal },
+      { label: '⚡ 바로 장착', cls: 'gold', onClick: () => equipAuraFromGacha(target.id) }
+    ];
+    if (results.length === 1) {
+      const r = results[0];
+      const au = AURAS[r.id];
+      const glow = hexToRgba(au.color, 0.55);
+      const note = r.isNew ? 'NEW! 새로운 오라 획득!' : `중복 획득 → 보석 +${r.refund}💎 자동 환급!`;
+      openModal({
+        badge: `${au.rarityName} 등급 · 오라 뽑기`,
+        title: '✨ 오라 뽑기 결과',
+        bodyHtml: `
+          <div class="ag-hero" data-aura="${r.id}" data-new="${r.isNew ? '1' : '0'}" style="border-color:${au.color}; box-shadow:0 0 22px ${glow}, inset 0 0 18px ${glow};">
+            <div class="ag-emblem" style="background:${au.color}; border-color:${au.color2 || '#ffffff'}">✦</div>
+            <div class="ag-rar" style="color:${au.color}">${au.rarityName} · ${r.isNew ? 'NEW' : '중복'}</div>
+            <div class="ag-name">${au.name}</div>
+            <div class="ag-note">${note}</div>
+            <div class="ag-eff"><b>장착 효과</b> ${auraEffectText(au, 'equip')}<br><b>보유 효과</b> ${auraEffectText(au, 'own')} (보유하는 동안 항상 적용)</div>
+          </div>
+          ${r.isNew ? '' : '<p class="modal-note">이미 보유한 오라라서 등급별 보석 환급이 자동 지급됐어요.</p>'}
+          ${pityNote}`,
+        actions
+      });
+    } else {
+      const cards = results.map((r, i) => {
+        const au = AURAS[r.id];
+        const tag = r.isNew ? '<span class="ag-card-tag new">NEW</span>' : `<span class="ag-card-tag dup">+${r.refund}💎</span>`;
+        return `<div class="ag-card" data-aura="${r.id}" data-new="${r.isNew ? '1' : '0'}" style="animation-delay:${i * 45}ms; border-color:${au.color};">
+          <span class="ag-card-dot" style="background:${au.color}"></span>
+          <div class="ag-card-body"><div class="ag-card-rar" style="color:${au.color}">${au.rarityName}</div><div class="ag-card-name">${au.name} ${tag}</div></div>
+        </div>`;
+      }).join('');
+      const newCount = results.filter((r) => r.isNew).length;
+      const epicPlus = results.filter((r) => AURA_RANK[r.rar] >= 3).length;
+      openModal({
+        badge: '10연차 · 희귀 이상 1개 확정',
+        title: '✨ 10연차 오라 뽑기 결과',
+        bodyHtml: `
+          <div class="ag-grid">${cards}</div>
+          <p class="ag-summary">신규 ${newCount}종 · 중복 환급 +${totalRefund}💎${epicPlus ? ` · 영웅 이상 ${epicPlus}개!` : ''}</p>
+          ${pityNote}`,
+        actions
+      });
+    }
+  }
+
   /* ---------- Modal ---------- */
   let modalTimer = null;
   const modalBg = document.getElementById('modalBg');
@@ -2814,12 +3028,48 @@ canvas#forgeCanvas {
       ]
     });
   }
-  // 후원·서포터 쿠폰 안내 모달 (SUPPORT_URL이 있으면 <a target="_blank"> 후원 링크 표시)
+  // 후원·서포터 쿠폰 안내 모달 (v4.2: 어떤 환경에서도 항상 모달이 먼저 열리고, 주소 표시·복사·외부 브라우저 열기 버튼을 제공)
+  // 후원 주소 복사: execCommand('copy') 우선 → 실패 시 텍스트 전체 선택 폴백 (클립보드 API 단독 의존 금지, 경고 0)
+  function copySupportUrl() {
+    const url = String(SUPPORT_URL || '').trim();
+    const input = document.getElementById('supportUrlInput');
+    const fb = document.getElementById('supportCopyFeedback');
+    let ok = false;
+    try {
+      if (input) {
+        input.focus();
+        input.select();
+        if (input.setSelectionRange) input.setSelectionRange(0, input.value.length);
+        ok = input.value ? document.execCommand('copy') : false;
+      }
+    } catch (_) { ok = false; }
+    if (!ok) {
+      try {
+        if (input) {
+          input.focus();
+          input.select();
+          if (input.setSelectionRange) input.setSelectionRange(0, input.value.length);
+        }
+      } catch (_) {}
+    }
+    if (fb) {
+      fb.textContent = ok
+        ? '✅ 후원 주소가 복사됐어요! 브라우저 주소창에 붙여넣어 열 수 있어요.'
+        : '주소를 전체 선택했어요 — 길게 눌러 복사(Ctrl+C)한 뒤 브라우저 주소창에 붙여넣어 주세요.';
+      fb.className = 'support-copy-feedback ' + (ok ? 'ok' : 'warn');
+    }
+    showToast(ok ? '📋 후원 주소가 복사됐어요!' : '주소를 선택했어요 — 복사해서 붙여넣어 주세요');
+    return ok;
+  }
   function openSupporterModal() {
     const url = String(SUPPORT_URL || '').trim();
-    const linkHtml = url
-      ? `<a class="px-btn ok support-btn" href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer">☕ 개발자 후원 페이지 열기</a>`
-        + '<p class="modal-note">후원을 마치면 감사 메시지에 담긴 서포터 쿠폰 코드를 받아요.</p>'
+    const urlBlock = url
+      ? '<div class="sup-url-label">후원 페이지 주소</div>'
+        + `<input class="sup-url-input" id="supportUrlInput" type="text" readonly value="${escapeAttr(url)}" aria-label="후원 페이지 주소">`
+        + '<button class="px-btn gold support-btn" id="btnCopySupportUrl" type="button">📋 후원 주소 복사</button>'
+        + `<a class="px-btn ok support-btn" id="btnSupportOpenLink" href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer">🌐 외부 브라우저로 열기</a>`
+        + '<div class="support-copy-feedback" id="supportCopyFeedback" role="status" aria-live="polite"></div>'
+        + '<p class="modal-note">앱 안에서는 외부 페이지가 바로 안 열릴 수 있어요. <b>📋 후원 주소 복사</b>로 주소를 복사해 브라우저에 붙여넣거나, <b>🌐 외부 브라우저로 열기</b>를 눌러 주세요.<br>후원을 마치면 감사 메시지에 담긴 서포터 쿠폰 코드를 받아요.</p>'
       : '<p class="modal-warn">후원 링크 준비 중입니다 — 플레이해 주셔서 감사합니다!<br>이미 서포터 쿠폰 코드를 받으셨다면 <b>[보석 상점 → 🎟️ 쿠폰 코드]</b>에 입력해 주세요.</p>';
     openModal({
       badge: state.supporter ? '👑 서포터 해금 완료' : '👑 서포터 영구 해금',
@@ -2830,11 +3080,11 @@ canvas#forgeCanvas {
         + '<li>👑 <b>서포터 배지</b> — 전투·상점에 표시</li>'
         + '<li>후원 감사 메시지의 <b>쿠폰 코드</b> 입력 시 즉시 적용</li>'
         + '</ul>'
-        + linkHtml
+        + urlBlock
         + '<p class="modal-note">쿠폰 입력 위치: <b>보석 상점 → 🎟️ 쿠폰 코드</b></p>',
       actions: [
         { label: '닫기', cls: 'ghost', onClick: closeModal },
-        { label: '🎟️ 쿠폰 입력하러 가기', cls: 'gold', onClick: () => {
+        { label: '🎟️ 쿠폰 입력', cls: 'gold', onClick: () => {
           closeModal();
           switchTab('shop');
           setTimeout(() => {
@@ -2844,6 +3094,10 @@ canvas#forgeCanvas {
         } }
       ]
     });
+    const copyBtn = document.getElementById('btnCopySupportUrl');
+    if (copyBtn) copyBtn.addEventListener('click', copySupportUrl);
+    const urlInput = document.getElementById('supportUrlInput');
+    if (urlInput) urlInput.addEventListener('click', () => { try { urlInput.select(); } catch (_) {} });
   }
   // 서포터 영구 해금 (쿠폰 입력 시) — 3종 모두 즉시 해금 + ON
   function grantSupporter() {
@@ -2957,6 +3211,11 @@ canvas#forgeCanvas {
     save(K.boostAutoUntil, state.boostAutoUntil);
     save(K.boostSpeedUntil, state.boostSpeedUntil);
     save(K.boostSkillUntil, state.boostSkillUntil);
+    // v4.2 aura gacha
+    save(K.agFreeDate, state.agFreeDate);
+    save(K.agPityEpic, state.agPityEpic);
+    save(K.agPityVoid, state.agPityVoid);
+    save(K.agPulls, state.agPulls);
     dirtySave = false;
     saveAcc = 0;
   }
@@ -3348,6 +3607,19 @@ canvas#forgeCanvas {
     document.getElementById('btnDraw10').disabled = state.gem < DRAW_COST_10;
   }
 
+  function renderAuraGacha() {
+    setTxt('auraGachaPulls', `총 ${fmt(state.agPulls)}회`);
+    setTxt('auraPityEpicText', `${Math.min(AURA_GACHA_PITY_EPIC, state.agPityEpic)} / ${AURA_GACHA_PITY_EPIC}`);
+    setTxt('auraPityVoidText', `${Math.min(AURA_GACHA_PITY_VOID, state.agPityVoid)} / ${AURA_GACHA_PITY_VOID}`);
+    document.getElementById('auraPityEpicFill').style.width = `${Math.min(100, (state.agPityEpic / AURA_GACHA_PITY_EPIC) * 100)}%`;
+    document.getElementById('auraPityVoidFill').style.width = `${Math.min(100, (state.agPityVoid / AURA_GACHA_PITY_VOID) * 100)}%`;
+    const free = auraFreeLeft();
+    document.getElementById('btnAuraFreeDraw').disabled = free <= 0;
+    setTxt('auraFreeSub', free > 0 ? '오늘 1회 무료' : '오늘 무료 완료');
+    document.getElementById('btnAuraDraw1').disabled = state.gem < AURA_GACHA_COST_1;
+    document.getElementById('btnAuraDraw10').disabled = state.gem < AURA_GACHA_COST_10;
+  }
+
   function renderSkillUI() {
     renderSkillBar();
     renderSkillSlots();
@@ -3364,6 +3636,7 @@ canvas#forgeCanvas {
     renderStats();
     renderShop();
     renderSkillUI();
+    renderAuraGacha();
   }
 
   /* ---------- Arena Canvas Loop ---------- */
@@ -3736,6 +4009,9 @@ canvas#forgeCanvas {
   document.getElementById('btnFreeDraw').addEventListener('click', () => doDraw('free'));
   document.getElementById('btnDraw1').addEventListener('click', () => doDraw(1));
   document.getElementById('btnDraw10').addEventListener('click', () => doDraw(10));
+  document.getElementById('btnAuraFreeDraw').addEventListener('click', () => doAuraDraw('free'));
+  document.getElementById('btnAuraDraw1').addEventListener('click', () => doAuraDraw(1));
+  document.getElementById('btnAuraDraw10').addEventListener('click', () => doAuraDraw(10));
   document.getElementById('btnBoss').addEventListener('click', () => {
     if (isBossStage(state.stage)) return;
     const nextBoss = Math.ceil(state.stage / 5) * 5;
@@ -3857,17 +4133,10 @@ canvas#forgeCanvas {
     if (e.key === 'Enter') { e.preventDefault(); redeemCoupon(); }
   });
 
-  // Support button: SUPPORT_URL이 채워지면 실제 <a href> 후원 링크로 바뀌고, 비어 있으면 "후원 링크 준비 중입니다" 안내 모달을 띄웁니다.
-  // (v4.1: 모달에 서포터 혜택 3줄 + 쿠폰 입력 안내를 함께 표시합니다. 새 창 열기 API 대신 <a href> 링크만 사용합니다.)
+  // Support button: v4.2부터 항상 openSupporterModal() 모달을 먼저 엽니다. (외부 링크로 바로 가리지 않음 · window.open 미사용)
   document.getElementById('btnSupport').addEventListener('click', () => {
     openSupporterModal();
   });
-  if (String(SUPPORT_URL || '').trim()) {
-    const link = document.getElementById('btnSupportLink');
-    link.setAttribute('href', String(SUPPORT_URL).trim());
-    link.hidden = false;
-    document.getElementById('btnSupport').hidden = true;
-  }
 
   // Nav tabs
   function switchTab(tab) {
@@ -3901,6 +4170,7 @@ canvas#forgeCanvas {
             skOwned: ['flame_slash', 'flurry'], skLv: { flame_slash: 1, flurry: 1 },
             skSlots: ['flame_slash', 'flurry', '', '', '', ''],
             skPityL: 0, skPityM: 0, skFreeDate: '', skPulls: 0,
+            agFreeDate: '', agPityEpic: 0, agPityVoid: 0, agPulls: 0,
             couponsUsed: []
           });
           combo = 0; comboTimer = 0;
@@ -3938,7 +4208,7 @@ canvas#forgeCanvas {
     { icon: '⚒️', title: '모루에서 검 강화하기',
       desc: '골드와 강화석으로 검을 강화해 <b>+15 태초의 창세검</b>까지 키워요.<br>천장 게이지 <b>100%면 확정 성공</b>, 방지 주문서를 켜면 실패해도 단계가 떨어지지 않아요!' },
     { icon: '🎲', title: '스킬·오라 뽑기로 폭풍 성장',
-      desc: '보석으로 <b>스킬을 뽑아 6칸에 장착</b>하고, <b>오라를 뽑아 장착</b>하면 공격력·골드·치명타·스킬 쿨감 버프가 실제 전투에 적용돼요.<br>오라는 <b>보유만 해도 공격력 보너스</b>!' },
+      desc: '보석으로 <b>스킬을 뽑아 6칸에 장착</b>하고, <b>오라를 뽑아 장착</b>하면 공격력·골드·치명타·스킬 쿨감 버프가 실제 전투에 적용돼요.<br>오라는 <b>보유만 해도 공격력 보너스</b>! <b>보석 상점 → ✨ 오라 뽑기</b>는 하루 1회 무료 · 20회마다 영웅 이상 확정 · 40회마다 공허 확정이에요.' },
     { icon: '👑', title: '보스 도전 & 다음 스테이지 돌파!',
       desc: '몬스터 5마리를 베거나 <b>👑 보스 버튼</b>으로 바로 보스에 도전하세요.<br>보스를 잡으면 보석과 함께 <b>다음 스테이지</b>가 열려요!' }
   ];
