@@ -1069,7 +1069,7 @@ canvas#forgeCanvas {
            (코드는 대소문자·공백 무관, 1회 한정. 사용 기록은 ps_coupons_used 키에 저장)
      NOTE: 이 페이지는 정적 JS라 소스에서 쿠폰 코드를 누구나 볼 수 있습니다. 유료 판매 등 보안이 필요한 쿠폰은 추후 서버 검증(백엔드)으로 옮겨야 합니다. */
   /* v4.1 상단 설정 상수 3줄 — 서보석 님이 나중에 1줄씩만 교체하면 됩니다 */
-  const SUPPORT_URL = '';                    // 후원 링크(Ko-fi·Buy Me a Coffee 등). 비어 있으면 "후원 링크 준비 중입니다" 안내
+  const SUPPORT_URL = 'https://ko-fi.com/kiwisword'; // 후원 링크(Ko-fi). 비어 있으면 "후원 링크 준비 중입니다" 안내
   const SUPPORTER_COUPON = 'KIWISUPPORTER'; // 후원 감사 메시지용 서포터 쿠폰 — 입력 시 ps_supporter='1' + 3종 편의 기능 영구 해금 (대소문자 무시)
   const AD_REWARD_SECONDS = 5;               // 5초 안내(광고 자리) 보고 30분 무료 체험 — 실제 광고 SDK는 requestRewardedAd(onReward) 훅만 교체
   const BOOST_MINUTES = 30;                  // 무료 체험 시간(분)
