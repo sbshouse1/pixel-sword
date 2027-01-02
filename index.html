@@ -176,11 +176,11 @@ canvas#arena {
 }
 
 .battle-ctrl {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
+  display: flex; justify-content: flex-end; align-items: stretch;
   padding: 7px 10px 0;
 }
 .ctrl-btn {
-  min-height: 44px; padding: 0 2px;
+  min-height: 44px; min-width: 112px; padding: 0 14px;
   background: var(--panel-2); color: var(--muted);
   border: 2px solid var(--border);
   font-family: inherit; font-size: 12px; font-weight: 700;
@@ -189,17 +189,10 @@ canvas#arena {
 }
 .ctrl-btn:active { transform: translateY(2px); }
 .ctrl-btn.on { border-color: var(--ok); background: #173326; color: #a8ffcb; }
-/* v4.1: locked convenience features (auto hunt / 2x speed / auto skill) + mm:ss countdown */
-.ctrl-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.12; padding: 3px 2px; }
-.ctrl-btn .cb-main { font-size: 11.5px; font-weight: 700; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.ctrl-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.12; padding: 3px 12px; }
+.ctrl-btn .cb-main { font-size: 12px; font-weight: 700; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .ctrl-btn .cb-sub { font-size: 10.5px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ctrl-btn.on .cb-sub { color: #a8ffcb; }
-.ctrl-btn.locked { border-style: dashed; border-color: #7a6220; background: #1c190f; color: #e0c987; }
-.ctrl-btn.locked .cb-sub { color: #c7b070; }
-.supp-tag { display: inline-block; background: linear-gradient(135deg, #ffd75e, #ffb300); color: #231700; padding: 2px 6px; font-size: 11px; font-weight: 700; white-space: nowrap; }
-.supp-tag[hidden] { display: none; }
-.supp-badge { display: inline-block; background: linear-gradient(135deg, #ffd75e, #ffb300); color: #231700; padding: 2px 6px; font-size: 10px; font-weight: 700; white-space: nowrap; border: 1px solid #7a5a08; }
-.supp-badge[hidden] { display: none; }
 
 .monster-bar {
   margin: 7px 10px 0;
@@ -443,34 +436,6 @@ canvas#forgeCanvas {
 .aura-item .toggle-btn { min-height: 44px; padding: 0 10px; font-size: 12px; }
 .aura-note { margin-top: 8px; font-size: 11px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
 
-/* Coupon & developer support (v3.1) */
-.coupon-row { display: flex; gap: 8px; align-items: stretch; }
-.coupon-input {
-  flex: 1; min-width: 0; min-height: 48px; padding: 0 12px;
-  background: #0a0f1a; border: 2px solid var(--border-hi); color: var(--text);
-  font-family: inherit; font-size: 15px; font-weight: 700; letter-spacing: 0.06em;
-  text-transform: uppercase; outline: none;
-  -webkit-user-select: text; user-select: text;
-}
-.coupon-input::placeholder { color: #7d8aa0; letter-spacing: 0; font-weight: 400; }
-.coupon-input:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(255, 201, 74, 0.25); }
-.coupon-btn { min-width: 84px; min-height: 48px; font-size: 14px; }
-.coupon-result { min-height: 18px; margin-top: 8px; font-size: 13px; font-weight: 700; line-height: 1.4; word-break: keep-all; }
-.coupon-result.ok { color: var(--ok); }
-.coupon-result.warn { color: var(--warn); }
-.coupon-result.bad { color: var(--bad); }
-.coupon-note { margin-top: 8px; font-size: 12px; color: var(--muted); line-height: 1.4; }
-.coupon-note b { color: var(--gold); letter-spacing: 0.04em; }
-.support-card { border-color: #2c6f7a; }
-.support-desc { margin: 0 0 10px; font-size: 12px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
-.support-btn { width: 100%; min-height: 52px; font-size: 15px; text-decoration: none; }
-.support-btn[hidden] { display: none; }
-.support-card.supporter { border-color: var(--gold); box-shadow: 0 3px 0 #05070d, 0 0 12px rgba(255, 201, 74, 0.28); }
-.supp-list { margin: 0 0 10px; padding: 8px 10px 8px 26px; background: var(--panel-3); border: 2px solid var(--border); font-size: 12px; line-height: 1.55; color: var(--text); word-break: keep-all; }
-.supp-list li { margin: 0 0 2px; }
-.supp-list li:last-child { margin-bottom: 0; }
-.supp-list b { color: var(--gold); }
-.modal-body .supp-list { text-align: left; margin: 8px 0 10px; }
 .modal-body .modal-note { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
 .modal-body .ad-track { height: 12px; background: #0d1424; border: 2px solid var(--border); margin: 8px 0; }
 .modal-body .ad-track i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #3fe0e8, #ffc94a); transition: width 0.9s linear; }
@@ -546,19 +511,9 @@ canvas#forgeCanvas {
 .modal-body p { margin: 0 0 8px; }
 .modal-body p:last-child { margin-bottom: 0; }
 .modal-body .modal-price { font-size: 20px; font-weight: 700; color: var(--gold); }
-.modal-body .modal-warn {
-  font-size: 12px; color: #ffd48a; background: #2b2413;
-  border: 2px solid #6b5320; padding: 8px; line-height: 1.45;
-}
-.modal-body .ad-count { font-size: 16px; font-weight: 700; color: var(--gem); }
-.modal-body .ad-count b { font-size: 22px; color: var(--gold); }
 .modal-body .gacha-result { font-size: 20px; font-weight: 700; margin: 4px 0 10px; text-shadow: 1px 1px 0 #000; }
 .modal-actions { display: flex; gap: 8px; }
 .modal-actions .px-btn { flex: 1; min-height: 50px; font-size: 14px; }
-.modal-actions.stack { flex-direction: column; }
-.modal-actions.stack .px-btn { flex: none; min-height: 48px; font-size: 13px; line-height: 1.25; word-break: keep-all; }
-.modal-actions.multi { flex-wrap: wrap; }
-.modal-actions.multi .px-btn { flex: 1 1 calc(50% - 4px); font-size: 12.5px; line-height: 1.25; word-break: keep-all; }
 
 /* ---------- v3: Skill equip tab & gacha ---------- */
 .rar-text-common { color: #b9c5d8; }
@@ -586,7 +541,7 @@ canvas#forgeCanvas {
 .slot-btn.rar-epic { border-color: #8a55d8; background: #251540; box-shadow: 0 0 8px rgba(176,107,255,0.4); }
 .slot-btn.rar-legendary { border-color: #ffc94a; background: #3a2c0c; box-shadow: 0 0 10px rgba(255,201,74,0.45); }
 .slot-btn.rar-mythic { border-color: #ff8fb3; background: linear-gradient(135deg, #3d1024, #2a1348 55%, #10263d); box-shadow: 0 0 12px rgba(255,93,143,0.6); }
-.slot-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+.slot-actions { display: grid; grid-template-columns: 1fr; gap: 6px; margin-bottom: 6px; }
 .slot-actions .px-btn { min-height: 46px; font-size: 13px; }
 .gacha-shortcut { width: 100%; min-height: 46px; font-size: 13px; }
 .rar-filter { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
@@ -756,10 +711,7 @@ canvas#forgeCanvas {
 .tut-actions .px-btn { min-height: 50px; font-size: 14px; }
 .px-btn.ghost { border-color: var(--border-hi); background: var(--panel-3); color: var(--muted); box-shadow: 0 3px 0 #05070d; }
 
-/* v4: Support card footer */
-.support-foot { margin: 8px 0 0; font-size: 11px; color: var(--muted); line-height: 1.4; text-align: center; word-break: keep-all; }
-
-/* ---------- v4.2: 오라 뽑기 결과 · 후원 주소 복사 ---------- */
+/* ---------- v4.2: 오라 뽑기 결과 ---------- */
 .aura-gacha-card { border-color: #7a6220; }
 .pity-fill.pity-aura-epic { background: linear-gradient(90deg, #7c3aed, #c08cff, #ffd23f); }
 .pity-fill.pity-aura-void { background: linear-gradient(90deg, #4c1d95, #a66bff, #e2ccff); }
@@ -780,14 +732,6 @@ canvas#forgeCanvas {
 .ag-card .ag-card-tag.new { background: var(--ok); color: #05210f; }
 .ag-card .ag-card-tag.dup { background: var(--gem); color: #04222a; }
 .modal-body .ag-summary { font-size: 11.5px; color: var(--gold); font-weight: 700; margin: 8px 0 4px; line-height: 1.45; word-break: keep-all; }
-.modal-body .sup-url-label { font-size: 11.5px; font-weight: 700; color: var(--gem); margin: 2px 0 4px; text-align: left; }
-.modal-body .sup-url-input { display: block; width: 100%; min-height: 48px; padding: 10px 10px; margin-bottom: 6px; background: #081019; border: 2px solid #2c6f7a; color: var(--gem); font-family: 'Galmuri11', 'Pretendard', monospace; font-size: 14px; font-weight: 700; text-align: center; letter-spacing: 0.2px; user-select: text; -webkit-user-select: text; }
-.modal-body .sup-url-input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
-.modal-body .support-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 50px; margin-bottom: 6px; font-size: 14px; text-decoration: none; }
-.modal-body .support-btn:last-of-type { margin-bottom: 8px; }
-.modal-body .support-copy-feedback { min-height: 16px; font-size: 11.5px; font-weight: 700; line-height: 1.4; margin: 0 0 6px; text-align: left; word-break: keep-all; }
-.modal-body .support-copy-feedback.ok { color: var(--ok); }
-.modal-body .support-copy-feedback.warn { color: var(--warn); }
 </style>
 </head>
 <body>
@@ -831,7 +775,6 @@ canvas#forgeCanvas {
         <div class="stage-badge">
           <span id="uiStage">1-1</span>
           <span class="boss-tag" id="uiBossTag" style="display:none">BOSS</span>
-          <span class="supp-tag" id="uiSupporterTag" hidden>👑 서포터</span>
         </div>
         <div class="sword-title-bar">
           <span id="uiSwordLv">+0</span>
@@ -849,9 +792,6 @@ canvas#forgeCanvas {
       </div>
 
       <div class="battle-ctrl">
-        <button class="ctrl-btn" id="btnAuto" type="button"><span class="cb-main">자동 사냥</span><span class="cb-sub">OFF</span></button>
-        <button class="ctrl-btn" id="btnSkillAuto" type="button"><span class="cb-main">자동 스킬</span><span class="cb-sub">OFF</span></button>
-        <button class="ctrl-btn" id="btnSpeed" type="button"><span class="cb-main">2배속</span><span class="cb-sub">OFF</span></button>
         <button class="ctrl-btn on" id="btnSound" type="button"><span class="cb-main">소리</span><span class="cb-sub">ON</span></button>
       </div>
 
@@ -999,27 +939,6 @@ canvas#forgeCanvas {
         <div class="aura-note">보유한 오라는 장착하지 않아도 <b>보유 효과</b>가 적용돼요 · 장착하면 <b>장착 효과</b>가 추가됩니다.</div>
       </div>
 
-      <div class="card coupon-card">
-        <h2 class="card-title"><span>🎟️ 쿠폰 코드</span><span class="card-sub">1회 한정 · 대소문자 무관</span></h2>
-        <div class="coupon-row">
-          <input class="coupon-input" id="couponInput" type="text" placeholder="쿠폰 코드 입력" maxlength="24" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="쿠폰 코드">
-          <button class="px-btn gold coupon-btn" id="btnCoupon" type="button">사용</button>
-        </div>
-        <div class="coupon-result" id="couponResult" role="status" aria-live="polite"></div>
-        <div class="coupon-note">예시 오픈 쿠폰: <b>WELCOME2027</b> · 후원 감사 메시지에 담긴 <b>서포터 쿠폰</b>을 입력하면 자동 사냥 · 2배속 · 자동 스킬이 평생 해금돼요!</div>
-      </div>
-
-      <div class="card support-card" id="supportCard">
-        <h2 class="card-title"><span>☕ 개발자 후원하기</span><span class="card-sub"><span class="supp-badge" id="shopSupporterBadge" hidden>👑 서포터</span> <span id="supportCardSub">커피 한 잔으로 응원</span></span></h2>
-        <p class="support-desc">픽셀 검 키우기는 결제 없이 무료로 즐길 수 있어요. 편의 기능은 5초 안내(광고 자리)를 보고 30분 무료 체험하거나, 커피 한 잔 후원으로 평생 열 수 있어요!</p>
-        <ul class="supp-list">
-          <li><b>자동 사냥 · 2배속 · 자동 스킬 영구 무제한 해금</b></li>
-          <li>👑 <b>서포터 배지</b> — 전투·상점에 표시</li>
-          <li>후원 감사 메시지의 <b>쿠폰 코드</b> 입력 시 즉시 적용</li>
-        </ul>
-        <button class="px-btn ok support-btn" id="btnSupport" type="button">☕ 개발자 후원하기</button>
-        <p class="support-foot">후원은 자발적인 응원이에요 · 후원하지 않아도 5초 안내로 편의 기능을 30분 무료 체험할 수 있어요.</p>
-      </div>
     </section>
 
     <!-- ================= TAB 3: 성장 / 스킬 ================= -->
@@ -1030,7 +949,6 @@ canvas#forgeCanvas {
         <div class="slot-grid" id="slotGrid"></div>
         <div class="slot-actions">
           <button class="px-btn ok" id="btnBestEquip" type="button">✨ 최적 자동 장착</button>
-          <button class="px-btn gem" id="btnSkillAutoTab" type="button">자동 스킬 OFF</button>
         </div>
         <button class="px-btn gold gacha-shortcut" id="btnGoGacha" type="button">🎲 스킬 뽑기 하러 가기 (보석 상점)</button>
       </div>
@@ -1116,22 +1034,6 @@ canvas#forgeCanvas {
 <script>
 (() => {
   'use strict';
-
-  /* ---------- v3.1 / v4 / v4.1 Coupon & Developer Support Config ----------
-     SUPPORT_URL: Ko-fi / Buy Me a Coffee / 크몽 링크를 그대로 넣으면 후원 버튼이 실제 <a href> 링크가 되어 바로 열립니다.
-                  (링크가 비어 있으면 '후원 링크 준비 중입니다 — 플레이해 주셔서 감사합니다!' 안내 모달만 뜹니다. 결제·계좌번호 없음)
-     NOTE: 새 쿠폰 추가 방법 — 아래 COUPONS에 '코드': { gem, stone, scroll } 형태로 한 줄만 추가하면 끝!
-           (코드는 대소문자·공백 무관, 1회 한정. 사용 기록은 ps_coupons_used 키에 저장)
-     NOTE: 이 페이지는 정적 JS라 소스에서 쿠폰 코드를 누구나 볼 수 있습니다. 유료 판매 등 보안이 필요한 쿠폰은 추후 서버 검증(백엔드)으로 옮겨야 합니다. */
-  /* v4.1 상단 설정 상수 3줄 — 서보석 님이 나중에 1줄씩만 교체하면 됩니다 */
-  const SUPPORT_URL = 'https://ko-fi.com/kiwisword'; // 후원 링크(Ko-fi). 비어 있으면 "후원 링크 준비 중입니다" 안내
-  const SUPPORTER_COUPON = 'KIWISUPPORTER'; // 후원 감사 메시지용 서포터 쿠폰 — 입력 시 ps_supporter='1' + 3종 편의 기능 영구 해금 (대소문자 무시)
-  const AD_REWARD_SECONDS = 5;               // 5초 안내(광고 자리) 보고 30분 무료 체험 — 실제 광고 SDK는 requestRewardedAd(onReward) 훅만 교체
-  const BOOST_MINUTES = 30;                  // 무료 체험 시간(분)
-  const COUPONS = {
-    WELCOME2027: { gem: 100, scroll: 2 },   // 보석 100💎 + 방지 주문서 2장
-    KIWISWORD:   { gem: 50,  stone: 80 }    // 보석 50💎 + 강화석 80개
-  };
 
   /* ---------- Sword Definitions (+0 .. +15) ----------
      v2 balance: easier early game — higher success (+0→+7), lower drop, cheaper gold/stone costs.
@@ -1269,30 +1171,21 @@ canvas#forgeCanvas {
     stage: 'ps_stage', bestStage: 'ps_best_stage',
     pity: 'ps_pity', kills: 'ps_kills',
     uAtk: 'ps_up_atk', uSpd: 'ps_up_spd', uCrit: 'ps_up_crit', uGold: 'ps_up_gold',
-    auto: 'ps_auto', sound: 'ps_sound', protect: 'ps_protect',
+    sound: 'ps_sound', protect: 'ps_protect',
     // ---- v2 keys (all default safely when missing) ----
     gem: 'ps_gem',
     uFire: 'ps_up_fire', uRage: 'ps_up_rage',
-    speed2x: 'ps_speed2x',
     aura: 'ps_aura', auraOwned: 'ps_aura_owned',
     buffSpeedUntil: 'ps_buff_speed_until', buffGoldUntil: 'ps_buff_gold_until',
     checkinDate: 'ps_checkin_date', checkinStreak: 'ps_checkin_streak',
     missionDate: 'ps_mission_date', missionKills: 'ps_mission_kills', missionClaimed: 'ps_mission_claimed',
     starterBought: 'ps_starter_bought',
-    adDate: 'ps_ad_date', adCount: 'ps_ad_count',
     // ---- v3 skill gacha keys (all default safely when missing) ----
-    skOwned: 'ps_skill_owned', skSlots: 'ps_skill_slots', skAuto: 'ps_skill_auto',
+    skOwned: 'ps_skill_owned', skSlots: 'ps_skill_slots',
     skPityL: 'ps_skill_pity_legend', skPityM: 'ps_skill_pity_mythic',
     skFreeDate: 'ps_skill_free_date', skPulls: 'ps_skill_pulls',
-    // ---- v3.1 coupon key ----
-    couponsUsed: 'ps_coupons_used',
     // ---- v4 tutorial guide key ----
     tutorialDone: 'ps_tutorial_done',
-    // ---- v4.1 convenience feature lock keys (supporter permanent + 30-min trial timers) ----
-    supporter: 'ps_supporter',
-    boostAutoUntil: 'ps_boost_auto_until',
-    boostSpeedUntil: 'ps_boost_speed_until',
-    boostSkillUntil: 'ps_boost_skill_until',
     // ---- v4.2 aura gacha keys (all default safely when missing) ----
     agFreeDate: 'ps_aura_gacha_free_date',
     agPityEpic: 'ps_aura_gacha_pity_epic',
@@ -1331,10 +1224,8 @@ canvas#forgeCanvas {
     uGold: Math.max(0, Math.floor(readNum(K.uGold, 0))),
     uFire: Math.max(0, Math.floor(readNum(K.uFire, 0))),
     uRage: Math.max(0, Math.floor(readNum(K.uRage, 0))),
-    auto: readNum(K.auto, 1) === 1,
     sound: readNum(K.sound, 1) === 1,
     protect: readNum(K.protect, 0) === 1,
-    speed2x: readNum(K.speed2x, 0) === 1,
     aura: readStr(K.aura, 'none'),
     auraOwned: readStr(K.auraOwned, ''),
     buffSpeedUntil: readNum(K.buffSpeedUntil, 0),
@@ -1345,24 +1236,14 @@ canvas#forgeCanvas {
     missionKills: Math.max(0, Math.floor(readNum(K.missionKills, 0))),
     missionClaimed: readNum(K.missionClaimed, 0) === 1,
     starterBought: readNum(K.starterBought, 0) === 1,
-    adDate: readStr(K.adDate, ''),
-    adCount: Math.max(0, Math.floor(readNum(K.adCount, 0))),
     // ---- v3 skill gacha state ----
     skOwned: [], skLv: {}, skSlots: ['', '', '', '', '', ''],
-    skAuto: readNum(K.skAuto, 0) === 1,
     skPityL: Math.max(0, Math.floor(readNum(K.skPityL, 0))),
     skPityM: Math.max(0, Math.floor(readNum(K.skPityM, 0))),
     skFreeDate: readStr(K.skFreeDate, ''),
     skPulls: Math.max(0, Math.floor(readNum(K.skPulls, 0))),
-    // ---- v3.1 coupon state (comma-joined uppercase codes) ----
-    couponsUsed: readStr(K.couponsUsed, '').split(',').map((s) => s.trim().toUpperCase()).filter(Boolean),
     // ---- v4 tutorial guide (shown once on first visit) ----
     tutorialDone: readNum(K.tutorialDone, 0) === 1,
-    // ---- v4.1 convenience unlock (supporter permanent / 30-min trial timers) ----
-    supporter: readStr(K.supporter, '0') === '1',
-    boostAutoUntil: Math.max(0, Math.floor(readNum(K.boostAutoUntil, 0))),
-    boostSpeedUntil: Math.max(0, Math.floor(readNum(K.boostSpeedUntil, 0))),
-    boostSkillUntil: Math.max(0, Math.floor(readNum(K.boostSkillUntil, 0))),
     // ---- v4.2 aura gacha state (all default safely when missing) ----
     agFreeDate: readStr(K.agFreeDate, ''),
     agPityEpic: Math.max(0, Math.floor(readNum(K.agPityEpic, 0))),
@@ -1373,43 +1254,12 @@ canvas#forgeCanvas {
   if (!AURAS[state.aura] || state.aura === 'none') state.aura = 'none';
   else if (!state.auraOwned.split(',').includes(state.aura)) state.aura = 'none';
 
-  /* ---------- v4.1 Convenience feature locks (자동 사냥 · 2배속 · 자동 스킬) ----------
-     해금 조건: ps_supporter === '1'(영구 서포터) 또는 기능별 30분 무료 체험 타이머(ps_boost_*_until).
-     미해금 상태에서 저장값이 켜져 있으면 OFF로 내리고 잠금 표시합니다. (다른 수치·장비·오라·스킬·골드 세이브는 그대로 보존) */
-  const BOOST_FEATURES = {
-    auto:  { key: 'boostAutoUntil',  psKey: 'ps_boost_auto_until',  toggle: 'auto',    togglePsKey: 'ps_auto',       btnId: 'btnAuto',      label: '자동 사냥', icon: '⚔️',
-             desc: '몬스터를 알아서 자동으로 공격해요.' },
-    speed: { key: 'boostSpeedUntil', psKey: 'ps_boost_speed_until', toggle: 'speed2x', togglePsKey: 'ps_speed2x',    btnId: 'btnSpeed',     label: '2배속',     icon: '⏩',
-             desc: '공격 속도를 2배로 올려 더 빠르게 사냥해요.' },
-    skill: { key: 'boostSkillUntil', psKey: 'ps_boost_skill_until', toggle: 'skAuto',  togglePsKey: 'ps_skill_auto', btnId: 'btnSkillAuto', label: '자동 스킬', icon: '✨',
-             desc: '쿨타임이 돌아오면 장착한 스킬을 자동으로 시전해요.' }
-  };
-  function isSupporter() { return !!state.supporter; }
-  function boostLeftMs(f) { return Math.max(0, state[BOOST_FEATURES[f].key] - Date.now()); }
-  function isBoostActive(f) { return boostLeftMs(f) > 0; }
-  function isFeatureLocked(f) { return !state.supporter && !isBoostActive(f); }
-  function fmtCountdown(ms) {
-    const s = Math.max(0, Math.ceil(ms / 1000));
-    return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-  }
-  (function normalizeFeatureLocks() {
-    const now = Date.now();
-    for (const f of Object.keys(BOOST_FEATURES)) {
-      const d = BOOST_FEATURES[f];
-      if (state[d.key] > 0 && state[d.key] <= now) { state[d.key] = 0; save(d.psKey, 0); }
-      if (isFeatureLocked(f) && state[d.toggle]) {
-        state[d.toggle] = false;
-        save(d.togglePsKey, 0);
-      }
-    }
-  })();
-
   /* ---------- v3 Skill save load & legacy migration ---------- */
   (function loadSkillSave() {
     const rawOwned = localStorage.getItem(K.skOwned);
     let owned;
     if (rawOwned === null) {
-      // v3 첫 실행: 기본 스킬 2종 해금 (기존 ps_* 세이브는 그대로 유지)
+      // v3 첫 실행: 기본 스킬 2종 지급 (기존 ps_* 세이브는 그대로 유지)
       owned = ['flame_slash', 'flurry'];
     } else {
       owned = rawOwned.split(',').filter((id) => SKILL_DEFS[id]);
@@ -1557,7 +1407,6 @@ canvas#forgeCanvas {
     let s = 1.0 + state.uSpd * 0.16;
     if (rageTimer > 0) s *= 1.8;
     if (thunderGodTimer > 0) s *= 2.5;
-    if (state.speed2x) s *= 2;
     if (buffActive().speed) s *= 2;
     return s;
   }
@@ -1612,7 +1461,6 @@ canvas#forgeCanvas {
   const WAVE_TARGET = 5;
   let monster = null;
   let bossTimeLeft = 0;
-  let autoTimer = 0;
   let swingAnim = 0;
   let slashFlash = 0;
   let hurtFlash = 0;
@@ -2557,12 +2405,12 @@ canvas#forgeCanvas {
       apply: () => { state.stone += 200; showToast('강화석 +200개!'); } },
     { id: 'scroll5', ico: '📜', name: '방지 주문서 5장 팩', desc: '실패 시 단계 하락을 막아 줘요', price: 80, btn: '80 💎',
       apply: () => { state.scroll += 5; showToast('방지 주문서 +5장!'); } },
-    { id: 'buff10', ico: '⏩', name: '2배속 & 골드 2배 버프 (10분)', desc: '10분 동안 공격 속도 2배 + 골드 획득 2배', price: 40, btn: '40 💎', buff: true,
+    { id: 'buff10', ico: '⏩', name: '공격 속도 2배 & 골드 2배 버프 (10분)', desc: '10분 동안 공격 속도 2배 + 골드 획득 2배', price: 40, btn: '40 💎', buff: true,
       apply: () => {
         const base = Math.max(Date.now(), state.buffSpeedUntil);
         state.buffSpeedUntil = base + 10 * 60 * 1000;
         state.buffGoldUntil = Math.max(Date.now(), state.buffGoldUntil) + 10 * 60 * 1000;
-        showToast('버프 ON! 10분간 2배속 + 골드 2배');
+        showToast('버프 ON! 10분간 공격 속도 2배 + 골드 2배');
       } },
     { id: 'box', ico: '🎁', name: '랜덤 보석 상자', desc: '보석 40~150개 또는 강화석이 랜덤으로!', price: 50, btn: '50 💎', special: 'box' },
     { id: 'gacha', ico: '✨', name: '스킨 오라 뽑기', desc: '4종 오라 중 1종 획득 · 장착하면 전투 버프, 보유만 해도 공격력 증가! (전부 보유 시 40💎 환급)', price: 80, btn: '80 💎', special: 'gacha' }
@@ -2920,14 +2768,12 @@ canvas#forgeCanvas {
   }
 
   /* ---------- Modal ---------- */
-  let modalTimer = null;
   const modalBg = document.getElementById('modalBg');
   const modalBox = document.getElementById('modalBox');
   function closeModal() {
     modalBg.classList.remove('open');
-    if (modalTimer) { clearInterval(modalTimer); modalTimer = null; }
   }
-  function openModal({ badge = '', title = '', bodyHtml = '', actions = [], actionsClass = '' }) {
+  function openModal({ badge = '', title = '', bodyHtml = '', actions = [] }) {
     closeModal();
     modalBox.innerHTML = '';
     if (badge) {
@@ -2944,7 +2790,7 @@ canvas#forgeCanvas {
     body.innerHTML = bodyHtml;
     modalBox.appendChild(body);
     const acts = document.createElement('div');
-    acts.className = 'modal-actions' + (actionsClass ? ' ' + actionsClass : '');
+    acts.className = 'modal-actions';
     actions.forEach((a) => {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -2961,159 +2807,6 @@ canvas#forgeCanvas {
   }
 
   modalBg.addEventListener('click', (e) => { if (e.target === modalBg) closeModal(); });
-
-  /* ---------- v4.1 Locked feature modal / 30-min rewarded boost / supporter ---------- */
-  function escapeAttr(s) {
-    return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  }
-  // 30분 무료 체험 시작: 선택한 기능 1종만 30분 동안 열고 바로 ON
-  function grantBoost(f) {
-    const d = BOOST_FEATURES[f];
-    const until = Date.now() + BOOST_MINUTES * 60 * 1000;
-    state[d.key] = until;
-    state[d.toggle] = true;
-    save(d.psKey, until);
-    save(d.togglePsKey, 1);
-    sfx.great();
-    updateTopUI();
-    renderSkillSlots();
-    showToast(`🎉 ${d.label} 30분 무료 체험 시작! (${fmtCountdown(BOOST_MINUTES * 60 * 1000)} 카운트다운)`);
-  }
-  // 보상형 안내(광고 자리) 훅 — 지금은 AD_REWARD_SECONDS초 카운트다운 모달.
-  // 실제 AdMob/AdSense 등 보상형 광고 SDK를 붙일 때는 이 함수 안에서 SDK를 호출하고, 완료 콜백에서 onReward()만 부르면 됩니다.
-  function requestRewardedAd(onReward) {
-    const total = Math.max(1, Math.round(AD_REWARD_SECONDS));
-    let left = total;
-    openModal({
-      badge: '30분 무료 체험',
-      title: `▶ ${total}초 안내 보고 30분 무료`,
-      bodyHtml: '<p>짧은 안내(광고 자리)를 보시면 선택한 편의 기능을 <b>30분 동안 무료</b>로 열어 드려요.</p>'
-        + `<div class="ad-count"><b id="adCountNum">${left}</b>초 남음</div>`
-        + '<div class="ad-track"><i id="adBarFill" style="width:0%"></i></div>'
-        + '<p class="modal-warn">지금은 실제 광고가 아니라 광고 자리 안내 타이머예요.<br>결제·개인정보 입력 없음 · 창을 닫으면 체험이 시작되지 않아요.</p>',
-      actions: [
-        { label: '취소', cls: 'ghost', id: 'btnAdCancel', onClick: () => { closeModal(); showToast('30분 무료 체험을 취소했어요'); } }
-      ]
-    });
-    const numEl = document.getElementById('adCountNum');
-    const barEl = document.getElementById('adBarFill');
-    if (modalTimer) { clearInterval(modalTimer); modalTimer = null; }
-    modalTimer = setInterval(() => {
-      left -= 1;
-      if (numEl) numEl.textContent = String(Math.max(0, left));
-      if (barEl) barEl.style.width = `${Math.min(100, ((total - left) / total) * 100)}%`;
-      if (left <= 0) {
-        if (modalTimer) { clearInterval(modalTimer); modalTimer = null; }
-        closeModal();
-        onReward();
-      }
-    }, 1000);
-  }
-  // 잠긴 편의 기능 버튼을 탭했을 때: [▶ 5초 안내 보고 30분 무료] / [☕ 영구 해금] 선택 모달
-  function openLockModal(f) {
-    const d = BOOST_FEATURES[f];
-    openModal({
-      badge: '🔒 잠긴 편의 기능',
-      title: `🔒 ${d.label}`,
-      bodyHtml: `<p>${d.icon} <b>${d.label}</b> — ${d.desc}</p>`
-        + '<p>두 가지 방법 중 하나로 열 수 있어요:</p>'
-        + `<p>▶ <b>${AD_REWARD_SECONDS}초 안내(광고 자리) 보고 30분 무료</b><br>지금 이 기능만 30분 동안 무료 체험!</p>`
-        + '<p>☕ <b>후원·서포터 쿠폰으로 영구 해금</b><br>자동 사냥·2배속·자동 스킬 3종 평생 무제한!</p>'
-        + '<p class="modal-warn">실제 결제나 개인정보 입력은 없어요.<br>5초 안내는 실제 광고가 아니라 광고 자리 안내 타이머예요.</p>',
-      actionsClass: 'stack',
-      actions: [
-        { label: `▶ ${AD_REWARD_SECONDS}초 안내 보고 30분 무료`, cls: 'ok', id: 'btnLockBooster', onClick: () => requestRewardedAd(() => grantBoost(f)) },
-        { label: '☕ 영구 해금', cls: 'gold', id: 'btnLockSupporter', onClick: openSupporterModal },
-        { label: '닫기', cls: 'ghost', onClick: closeModal }
-      ]
-    });
-  }
-  // 후원·서포터 쿠폰 안내 모달 (v4.2: 어떤 환경에서도 항상 모달이 먼저 열리고, 주소 표시·복사·외부 브라우저 열기 버튼을 제공)
-  // 후원 주소 복사: execCommand('copy') 우선 → 실패 시 텍스트 전체 선택 폴백 (클립보드 API 단독 의존 금지, 경고 0)
-  function copySupportUrl() {
-    const url = String(SUPPORT_URL || '').trim();
-    const input = document.getElementById('supportUrlInput');
-    const fb = document.getElementById('supportCopyFeedback');
-    let ok = false;
-    try {
-      if (input) {
-        input.focus();
-        input.select();
-        if (input.setSelectionRange) input.setSelectionRange(0, input.value.length);
-        ok = input.value ? document.execCommand('copy') : false;
-      }
-    } catch (_) { ok = false; }
-    if (!ok) {
-      try {
-        if (input) {
-          input.focus();
-          input.select();
-          if (input.setSelectionRange) input.setSelectionRange(0, input.value.length);
-        }
-      } catch (_) {}
-    }
-    if (fb) {
-      fb.textContent = ok
-        ? '✅ 후원 주소가 복사됐어요! 브라우저 주소창에 붙여넣어 열 수 있어요.'
-        : '주소를 전체 선택했어요 — 길게 눌러 복사(Ctrl+C)한 뒤 브라우저 주소창에 붙여넣어 주세요.';
-      fb.className = 'support-copy-feedback ' + (ok ? 'ok' : 'warn');
-    }
-    showToast(ok ? '📋 후원 주소가 복사됐어요!' : '주소를 선택했어요 — 복사해서 붙여넣어 주세요');
-    return ok;
-  }
-  function openSupporterModal() {
-    const url = String(SUPPORT_URL || '').trim();
-    const urlBlock = url
-      ? '<div class="sup-url-label">후원 페이지 주소</div>'
-        + `<input class="sup-url-input" id="supportUrlInput" type="text" readonly value="${escapeAttr(url)}" aria-label="후원 페이지 주소">`
-        + '<button class="px-btn gold support-btn" id="btnCopySupportUrl" type="button">📋 후원 주소 복사</button>'
-        + `<a class="px-btn ok support-btn" id="btnSupportOpenLink" href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer">🌐 외부 브라우저로 열기</a>`
-        + '<div class="support-copy-feedback" id="supportCopyFeedback" role="status" aria-live="polite"></div>'
-        + '<p class="modal-note">앱 안에서는 외부 페이지가 바로 안 열릴 수 있어요. <b>📋 후원 주소 복사</b>로 주소를 복사해 브라우저에 붙여넣거나, <b>🌐 외부 브라우저로 열기</b>를 눌러 주세요.<br>후원을 마치면 감사 메시지에 담긴 서포터 쿠폰 코드를 받아요.</p>'
-      : '<p class="modal-warn">후원 링크 준비 중입니다 — 플레이해 주셔서 감사합니다!<br>이미 서포터 쿠폰 코드를 받으셨다면 <b>[보석 상점 → 🎟️ 쿠폰 코드]</b>에 입력해 주세요.</p>';
-    openModal({
-      badge: state.supporter ? '👑 서포터 해금 완료' : '👑 서포터 영구 해금',
-      title: '☕ 후원·서포터 쿠폰으로 영구 해금',
-      bodyHtml: (state.supporter ? '<p><b>이미 서포터 영구 해금 상태예요 👑</b></p>' : '<p>후원해 주신 분께 <b>👑 서포터</b> 혜택을 드려요.</p>')
-        + '<ul class="supp-list">'
-        + '<li><b>자동 사냥 · 2배속 · 자동 스킬 영구 무제한 해금</b></li>'
-        + '<li>👑 <b>서포터 배지</b> — 전투·상점에 표시</li>'
-        + '<li>후원 감사 메시지의 <b>쿠폰 코드</b> 입력 시 즉시 적용</li>'
-        + '</ul>'
-        + urlBlock
-        + '<p class="modal-note">쿠폰 입력 위치: <b>보석 상점 → 🎟️ 쿠폰 코드</b></p>',
-      actions: [
-        { label: '닫기', cls: 'ghost', onClick: closeModal },
-        { label: '🎟️ 쿠폰 입력', cls: 'gold', onClick: () => {
-          closeModal();
-          switchTab('shop');
-          setTimeout(() => {
-            const ci = document.getElementById('couponInput');
-            if (ci) { ci.scrollIntoView({ block: 'center' }); ci.focus(); }
-          }, 80);
-        } }
-      ]
-    });
-    const copyBtn = document.getElementById('btnCopySupportUrl');
-    if (copyBtn) copyBtn.addEventListener('click', copySupportUrl);
-    const urlInput = document.getElementById('supportUrlInput');
-    if (urlInput) urlInput.addEventListener('click', () => { try { urlInput.select(); } catch (_) {} });
-  }
-  // 서포터 영구 해금 (쿠폰 입력 시) — 3종 모두 즉시 해금 + ON
-  function grantSupporter() {
-    state.supporter = true;
-    state.auto = true;
-    state.speed2x = true;
-    state.skAuto = true;
-    save(K.supporter, '1');
-    save(K.auto, 1);
-    save(K.speed2x, 1);
-    save(K.skAuto, 1);
-    flushSaves();
-    renderAllUI();
-    renderSkillSlots();
-    sfx.great();
-  }
 
   /* ---------- Codex ---------- */
   let codexBuilt = false;
@@ -3177,10 +2870,8 @@ canvas#forgeCanvas {
     save(K.uGold, state.uGold);
     save(K.uFire, state.uFire);
     save(K.uRage, state.uRage);
-    save(K.auto, state.auto ? 1 : 0);
     save(K.sound, state.sound ? 1 : 0);
     save(K.protect, state.protect ? 1 : 0);
-    save(K.speed2x, state.speed2x ? 1 : 0);
     save(K.aura, state.aura);
     save(K.auraOwned, state.auraOwned);
     save(K.buffSpeedUntil, state.buffSpeedUntil);
@@ -3191,26 +2882,16 @@ canvas#forgeCanvas {
     save(K.missionKills, state.missionKills);
     save(K.missionClaimed, state.missionClaimed ? 1 : 0);
     save(K.starterBought, state.starterBought ? 1 : 0);
-    save(K.adDate, state.adDate);
-    save(K.adCount, state.adCount);
     // v3 skill gacha
     save(K.skOwned, state.skOwned.join(','));
     save(K.skSlots, state.skSlots.join(','));
-    save(K.skAuto, state.skAuto ? 1 : 0);
     save(K.skPityL, state.skPityL);
     save(K.skPityM, state.skPityM);
     save(K.skFreeDate, state.skFreeDate);
     save(K.skPulls, state.skPulls);
     for (const sid of state.skOwned) save(skLvKey(sid), state.skLv[sid] || 1);
-    // v3.1 coupon usage
-    save(K.couponsUsed, state.couponsUsed.join(','));
     // v4 tutorial guide (1 = already seen)
     save(K.tutorialDone, state.tutorialDone ? 1 : 0);
-    // v4.1 convenience unlock (supporter permanent + 30-min trial timers)
-    save(K.supporter, state.supporter ? 1 : 0);
-    save(K.boostAutoUntil, state.boostAutoUntil);
-    save(K.boostSpeedUntil, state.boostSpeedUntil);
-    save(K.boostSkillUntil, state.boostSkillUntil);
     // v4.2 aura gacha
     save(K.agFreeDate, state.agFreeDate);
     save(K.agPityEpic, state.agPityEpic);
@@ -3231,89 +2912,6 @@ canvas#forgeCanvas {
       : `처치 ${waveKills}/${WAVE_TARGET}`);
   }
 
-  /* ---------- v4.1 Locked feature buttons: 🔒 잠금 / ON·OFF / mm:ss 카운트다운 ---------- */
-  function setCtrlBtnText(btnId, main, sub) {
-    const el = document.getElementById(btnId);
-    if (!el) return;
-    const m = el.querySelector('.cb-main');
-    const s = el.querySelector('.cb-sub');
-    if (m && m.textContent !== main) m.textContent = main;
-    if (s && s.textContent !== sub) s.textContent = sub;
-  }
-  function updateCtrlLabels() {
-    for (const f of Object.keys(BOOST_FEATURES)) {
-      const d = BOOST_FEATURES[f];
-      const btn = document.getElementById(d.btnId);
-      if (!btn) continue;
-      const locked = isFeatureLocked(f);
-      const on = !!state[d.toggle];
-      const boost = isBoostActive(f) && !state.supporter;
-      btn.classList.toggle('locked', locked);
-      btn.classList.toggle('on', !locked && on);
-      if (locked) {
-        setCtrlBtnText(d.btnId, `🔒 ${d.label}`, '30분 체험');
-      } else if (boost) {
-        const cd = fmtCountdown(boostLeftMs(f));
-        setCtrlBtnText(d.btnId, `${d.icon} ${d.label}`, on ? cd : `OFF ${cd}`);
-      } else if (state.supporter) {
-        setCtrlBtnText(d.btnId, `${d.icon} ${d.label}`, on ? '👑 ON' : '👑 OFF');
-      } else {
-        setCtrlBtnText(d.btnId, `${d.icon} ${d.label}`, on ? 'ON' : 'OFF');
-      }
-    }
-    // 성장/스킬 탭의 자동 스킬 버튼도 같은 잠금/카운트다운 상태를 표시
-    const tabBtn = document.getElementById('btnSkillAutoTab');
-    if (tabBtn) {
-      const locked = isFeatureLocked('skill');
-      let txt;
-      if (locked) txt = '🔒 자동 스킬 잠금 (탭해서 열기)';
-      else if (isBoostActive('skill') && !state.supporter) {
-        txt = state.skAuto ? `자동 스킬 ON · ${fmtCountdown(boostLeftMs('skill'))} 남음` : `자동 스킬 OFF · 체험 ${fmtCountdown(boostLeftMs('skill'))} 남음`;
-      } else txt = state.skAuto ? '자동 스킬 ON' : '자동 스킬 OFF';
-      if (tabBtn.textContent !== txt) tabBtn.textContent = txt;
-      tabBtn.classList.toggle('on', !locked && state.skAuto);
-    }
-  }
-  function updateSupporterUI() {
-    const tag = document.getElementById('uiSupporterTag');
-    if (tag) tag.hidden = !state.supporter;
-    const badge = document.getElementById('shopSupporterBadge');
-    if (badge) badge.hidden = !state.supporter;
-    const card = document.getElementById('supportCard');
-    if (card) card.classList.toggle('supporter', !!state.supporter);
-    setTxt('supportCardSub', state.supporter ? '평생 해금 완료' : '커피 한 잔으로 응원');
-  }
-  // 30분 무료 체험 만료 처리 (만료된 기능은 자동 OFF + 🔒 잠금 복귀)
-  function checkBoostExpiry() {
-    const now = Date.now();
-    let expired = null;
-    for (const f of Object.keys(BOOST_FEATURES)) {
-      const d = BOOST_FEATURES[f];
-      if (state[d.key] > 0 && state[d.key] <= now) {
-        state[d.key] = 0;
-        state[d.toggle] = false;
-        save(d.psKey, 0);
-        save(d.togglePsKey, 0);
-        if (!state.supporter) expired = f;
-      }
-    }
-    if (expired) {
-      const d = BOOST_FEATURES[expired];
-      sfx.fail();
-      updateTopUI();
-      renderSkillSlots();
-      showToast(`⏱ ${d.label} 30분 무료 체험이 끝났어요 — 🔒 다시 열려면 버튼을 눌러 주세요`);
-    }
-  }
-  let lastBoostSecTick = -1;
-  function tickBoostCountdown() {
-    const sec = Math.floor(Date.now() / 1000);
-    if (sec === lastBoostSecTick) return;
-    lastBoostSecTick = sec;
-    checkBoostExpiry();
-    updateCtrlLabels();
-  }
-
   function updateTopUI() {
     setTxt('uiGold', fmt(state.gold));
     setTxt('uiStone', fmt(state.stone));
@@ -3324,8 +2922,6 @@ canvas#forgeCanvas {
     setTxt('uiSwordLv', `+${state.sword}`);
     setTxt('uiSwordName', sw.name);
     setTxt('uiAtk', `공격력 ${fmt(getAtk())}`);
-    updateCtrlLabels();
-    updateSupporterUI();
     const bN = document.getElementById('btnSound');
     const nMain = bN.querySelector('.cb-main');
     const nSub = bN.querySelector('.cb-sub');
@@ -3465,18 +3061,6 @@ canvas#forgeCanvas {
     for (const id of Object.keys(skCd)) if (!state.skSlots.includes(id)) skCd[id] = 0;
   }
 
-  function toggleSkillAuto() {
-    if (isFeatureLocked('skill')) { openLockModal('skill'); return; }
-    state.skAuto = !state.skAuto;
-    save(K.skAuto, state.skAuto ? 1 : 0);
-    updateTopUI();
-    renderSkillSlots();
-    const trial = isBoostActive('skill') && !state.supporter;
-    showToast(state.skAuto
-      ? (trial ? `자동 스킬 ON! 무료 체험 ${fmtCountdown(boostLeftMs('skill'))} 남음` : '자동 스킬 ON! 쿨타임마다 자동 시전')
-      : '자동 스킬 OFF');
-  }
-
   function equipSkill(id) {
     const cur = state.skSlots.indexOf(id);
     if (cur >= 0) {
@@ -3542,8 +3126,6 @@ canvas#forgeCanvas {
     setTxt('slotHint', selectedSlot >= 0
       ? `${selectedSlot + 1}번 슬롯 교체 대상 선택됨 — 아래 도감에서 장착할 스킬을 누르세요`
       : '스킬을 장착하면 빈 슬롯에 들어가요 · 슬롯을 탭하면 교체 대상으로 선택돼요');
-    const bs = document.getElementById('btnSkillAutoTab');
-    if (bs) updateCtrlLabels();
   }
 
   function renderSkillList() {
@@ -3734,9 +3316,6 @@ canvas#forgeCanvas {
       updateShopTimers();
       if (activeTab === 'shop') updateDailyUI();
     }
-    // v4.1: 30분 무료 체험 만료 확인 + 버튼 mm:ss 카운트다운 갱신 (1초 단위)
-    tickBoostCountdown();
-
     // Boss timer
     if (monster && monster.boss && !monster.dead) {
       bossTimeLeft -= dt;
@@ -3750,20 +3329,13 @@ canvas#forgeCanvas {
       updateHpUI();
     }
 
-    // Respawn / Auto attack
+    // Respawn
     if (monster && monster.dead) {
       monster.respawn -= dt;
       if (monster.respawn <= 0) spawnMonster();
-    } else if (state.auto && monster) {
-      autoTimer += dt;
-      const interval = 1 / getAtkSpeed();
-      if (autoTimer >= interval) {
-        autoTimer -= interval;
-        dealDamage(1.0, false);
-      }
     }
 
-    // v3 Skill buttons: cooldown overlay + gauge, then auto-skill
+    // v3 Skill buttons: cooldown overlay + gauge
     for (const s of skBtnEls) {
       if (!s.id) continue;
       const cd = skCd[s.id] || 0;
@@ -3783,14 +3355,6 @@ canvas#forgeCanvas {
         s.pct = 100; s.barEl.style.width = '100%';
       }
     }
-    if (state.skAuto && monster && !monster.dead) {
-      for (const sid of state.skSlots) {
-        if (!sid || (skCd[sid] || 0) > 0) continue;
-        if (sid === 'meditation' && !state.skSlots.some((x) => x && x !== 'meditation' && (skCd[x] || 0) > 1.0)) continue;
-        castSkill(sid, true);
-      }
-    }
-
     // Active buff summary line
     const buffs = [];
     if (rageTimer > 0) buffs.push(`🩸광폭화 ${rageTimer.toFixed(1)}s`);
@@ -3984,26 +3548,11 @@ canvas#forgeCanvas {
     e.preventDefault();
     dealDamage(1.15, true);
   });
-  document.getElementById('btnAuto').addEventListener('click', () => {
-    if (isFeatureLocked('auto')) { openLockModal('auto'); return; }
-    state.auto = !state.auto;
-    save(K.auto, state.auto ? 1 : 0);
-    updateTopUI();
-  });
-  document.getElementById('btnSpeed').addEventListener('click', () => {
-    if (isFeatureLocked('speed')) { openLockModal('speed'); return; }
-    state.speed2x = !state.speed2x;
-    save(K.speed2x, state.speed2x ? 1 : 0);
-    updateTopUI();
-    showToast(state.speed2x ? '2배속 자동 사냥 ON!' : '2배속 OFF');
-  });
   document.getElementById('btnSound').addEventListener('click', () => {
     state.sound = !state.sound;
     save(K.sound, state.sound ? 1 : 0);
     updateTopUI();
   });
-  document.getElementById('btnSkillAuto').addEventListener('click', toggleSkillAuto);
-  document.getElementById('btnSkillAutoTab').addEventListener('click', toggleSkillAuto);
   document.getElementById('btnBestEquip').addEventListener('click', bestEquip);
   document.getElementById('btnGoGacha').addEventListener('click', () => switchTab('shop'));
   document.getElementById('btnFreeDraw').addEventListener('click', () => doDraw('free'));
@@ -4080,64 +3629,6 @@ canvas#forgeCanvas {
     showToast('일일 미션 완료! 보석 +70개 💎');
   });
 
-  // Coupons (ps_coupons_used — one-time codes, case-insensitive, spaces ignored)
-  function normalizeCoupon(raw) {
-    return String(raw || '').replace(/\s+/g, '').toUpperCase();
-  }
-  function couponRewardText(c) {
-    const parts = [];
-    if (c.gem) parts.push(`보석 ${c.gem}개`);
-    if (c.stone) parts.push(`강화석 ${c.stone}개`);
-    if (c.scroll) parts.push(`방지 주문서 ${c.scroll}장`);
-    if (c.gold) parts.push(`골드 ${c.gold}`);
-    return parts.length ? parts.join(' + ') : '보상';
-  }
-  function setCouponResult(msg, cls) {
-    const el = document.getElementById('couponResult');
-    if (!el) return;
-    el.textContent = msg;
-    el.className = 'coupon-result' + (cls ? ' ' + cls : '');
-  }
-  function redeemCoupon() {
-    const input = document.getElementById('couponInput');
-    if (!input) return;
-    const code = normalizeCoupon(input.value);
-    if (!code) { setCouponResult('쿠폰 코드를 입력해 주세요.', 'warn'); input.focus(); return; }
-    const c = Object.prototype.hasOwnProperty.call(COUPONS, code) ? COUPONS[code] : null;
-    // v4.1: 서포터 전용 쿠폰 — 입력 시 ps_supporter='1' + 3종 편의 기능 영구 해금 (대소문자·공백 무관)
-    if (code === normalizeCoupon(SUPPORTER_COUPON)) {
-      if (state.supporter) { setCouponResult('이미 서포터 영구 해금 상태예요 👑', 'warn'); return; }
-      grantSupporter();
-      input.value = '';
-      setCouponResult('🎉 서포터 쿠폰 확인! 자동 사냥·2배속·자동 스킬 3종 영구 해금 완료 👑', 'ok');
-      showToast('👑 서포터 영구 해금! 자동 사냥·2배속·자동 스킬 평생 무료!');
-      return;
-    }
-    if (!c) { setCouponResult(`없는 쿠폰 코드예요: ${code}`, 'bad'); return; }
-    if (state.couponsUsed.includes(code)) { setCouponResult(`이미 사용한 쿠폰이에요 (1회 한정): ${code}`, 'warn'); return; }
-    if (c.gem) state.gem += c.gem;
-    if (c.stone) state.stone += c.stone;
-    if (c.scroll) state.scroll += c.scroll;
-    if (c.gold) state.gold += c.gold;
-    state.couponsUsed.push(code);
-    flushSaves();
-    renderAllUI();
-    sfx.great();
-    input.value = '';
-    const reward = couponRewardText(c);
-    setCouponResult(`🎉 쿠폰 사용 완료! ${reward} 지급!`, 'ok');
-    showToast(`쿠폰 사용! ${reward}`);
-  }
-  document.getElementById('btnCoupon').addEventListener('click', redeemCoupon);
-  document.getElementById('couponInput').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') { e.preventDefault(); redeemCoupon(); }
-  });
-
-  // Support button: v4.2부터 항상 openSupporterModal() 모달을 먼저 엽니다. (외부 링크로 바로 가리지 않음 · window.open 미사용)
-  document.getElementById('btnSupport').addEventListener('click', () => {
-    openSupporterModal();
-  });
-
   // Nav tabs
   function switchTab(tab) {
     document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
@@ -4155,7 +3646,7 @@ canvas#forgeCanvas {
   document.getElementById('btnReset').addEventListener('click', () => {
     openModal({
       title: '처음부터 다시할까요?',
-      bodyHtml: `<p>골드, 강화석, 보석, 검 단계, 도감, 업그레이드, 오라, 출석 기록과<br>뽑은 스킬·장착 슬롯, 쿠폰 사용 기록이 모두 초기화됩니다.</p><p class="modal-note">👑 서포터 영구 해금과 진행 중인 30분 무료 체험 시간은 유지됩니다.</p>`,
+      bodyHtml: `<p>골드, 강화석, 보석, 검 단계, 도감, 업그레이드, 오라, 출석 기록과<br>뽑은 스킬·장착 슬롯이 모두 초기화됩니다.</p>`,
       actions: [
         { label: '취소', onClick: closeModal },
         { label: '초기화', cls: 'boss', onClick: () => {
@@ -4166,12 +3657,11 @@ canvas#forgeCanvas {
             aura: 'none', auraOwned: '', buffSpeedUntil: 0, buffGoldUntil: 0,
             checkinDate: '', checkinStreak: 0,
             missionDate: '', missionKills: 0, missionClaimed: false,
-            starterBought: false, adDate: '', adCount: 0,
+            starterBought: false,
             skOwned: ['flame_slash', 'flurry'], skLv: { flame_slash: 1, flurry: 1 },
             skSlots: ['flame_slash', 'flurry', '', '', '', ''],
             skPityL: 0, skPityM: 0, skFreeDate: '', skPulls: 0,
-            agFreeDate: '', agPityEpic: 0, agPityVoid: 0, agPulls: 0,
-            couponsUsed: []
+            agFreeDate: '', agPityEpic: 0, agPityVoid: 0, agPulls: 0
           });
           combo = 0; comboTimer = 0;
           waveKills = 0;
@@ -4204,7 +3694,7 @@ canvas#forgeCanvas {
   ];
   const TUTORIAL_SLIDES = [
     { icon: '⚔️', title: '화면을 탭해 베고 골드 모으기',
-      desc: '아레나를 탭하면 검을 휘둘러 몬스터를 베어요. <b>자동 사냥도 무료 체험/후원으로 열 수 있어요!</b><br>연타하면 콤보가 쌓여 데미지가 최대 <b>x2.0</b>까지 올라가요.' },
+      desc: '아레나를 탭하면 검을 휘둘러 몬스터를 베어요. 직접 탭해서 베고, 아래 <b>스킬 버튼</b>을 눌러 스킬을 발동해요!<br>연타하면 콤보가 쌓여 데미지가 최대 <b>x2.0</b>까지 올라가요.' },
     { icon: '⚒️', title: '모루에서 검 강화하기',
       desc: '골드와 강화석으로 검을 강화해 <b>+15 태초의 창세검</b>까지 키워요.<br>천장 게이지 <b>100%면 확정 성공</b>, 방지 주문서를 켜면 실패해도 단계가 떨어지지 않아요!' },
     { icon: '🎲', title: '스킬·오라 뽑기로 폭풍 성장',
